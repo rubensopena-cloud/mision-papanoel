@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La misión de Papá Noel</title>
+<meta name="claude:search" content="Un juego de escape navideño para el móvil con cinco pruebas que se abren escaneando códigos QR escondidos por casa: un trivial, un anagrama, un juego de memoria con iconos de Navidad, un reto de reflejos con una sonrisa perfecta y un mensaje cifrado. Cada prueba da una letra de una caja fuerte final y una adivinanza que lleva al siguiente escondite. Estilo de búsqueda del tesoro navideña en rojo frambuesa y amarillo mantequilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hero:light-dark(#a61b3a,#2b0b14);--heroInk:light-dark(#fff3d6,#ffe3a6);--band:light-dark(#ffe08c,#1c0a10);--ink:light-dark(#2a0f16,#fbe9d6);--soft:light-dark(#6b3a44,#d9b8a8);--card:light-dark(#ffffff,#36141d);--jam:light-dark(#a61b3a,#ff8aa3);--tile:light-dark(#fff3d0,#4d1726);--ok:light-dark(#1f6f3a,#7fd69a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--band);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--hero);color:var(--heroInk)}
+#top .in{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+#top h1{font-size:clamp(30px,6vw,44px)}
+#top small{display:block;font-size:15px;opacity:.85;margin-top:4px}
+.slots{display:flex;gap:8px}
+.slots span{width:44px;height:52px;border-radius:10px;display:grid;place-items:center;font:600 26px/1 Fraunces,Georgia,serif;background:rgba(255,227,166,.14);border:2px dashed rgba(255,227,166,.55);color:var(--heroInk)}
+.slots span.got{background:#ffe3a6;border:2px solid #ffe3a6;color:#a61b3a}
+</style>
+<header id="top" class="band">
+ <div class="in">
+  <div><h1>La misión de Papá Noel</h1><small>Cinco pruebas. Cinco letras. Una caja fuerte.</small></div>
+  <div class="slots" id="slots" aria-label="Letras conseguidas"></div>
+ </div>
+</header>
+
+<style>
+#app{max-width:720px;margin:0 auto}
+.kick{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--jam);font-size:17px;margin:0 0 6px}
+#app h2{font-size:clamp(34px,7vw,48px);margin-bottom:12px}
+.story{margin:0 0 22px;max-width:60ch}
+.box{background:var(--card);border-radius:18px;padding:clamp(18px,4vw,30px)}
+.box+.box{margin-top:16px}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;border:0;background:var(--jam);color:var(--card);font-weight:700;font-size:17px}
+.btn.ghost{background:none;color:var(--jam);border:2px solid var(--jam)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{min-height:26px;margin:12px 0 0;font-weight:600;color:var(--jam)}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+/* quiz */
+.q{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.25;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;text-align:left;padding:10px 18px;border-radius:14px;border:2px solid var(--tile);background:var(--tile);color:var(--ink);font-size:17px}
+.opts button.no{border-color:var(--jam)}
+.count{font-size:14px;color:var(--soft)}
+/* anagrama */
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ans{min-height:60px;padding:8px;border-radius:14px;border:2px dashed var(--jam);margin-bottom:16px}
+.t{width:48px;height:52px;border-radius:10px;border:0;background:var(--tile);color:var(--ink);font:600 26px/1 Fraunces,Georgia,serif}
+.ans .t{background:var(--jam);color:var(--card)}
+.t[disabled]{visibility:hidden}
+/* memoria */
+.mem{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.c{aspect-ratio:1;border-radius:14px;border:0;padding:10%;background:#a61b3a;display:grid;place-items:center}
+.c .f{display:none;width:100%;height:100%}
+.c .b{font:600 clamp(22px,5vw,30px)/1 Fraunces,Georgia,serif;color:#ffe3a6}
+.c.up,.c.ok{background:var(--tile)}
+.c.up .f,.c.ok .f{display:block}.c.up .b,.c.ok .b{display:none}
+.c.ok{outline:3px solid var(--ok);outline-offset:-3px}
+/* café */
+.bar{position:relative;height:56px;border-radius:28px;background:var(--tile);overflow:hidden;margin:8px 0 18px}
+.zone{position:absolute;top:0;bottom:0;background:#e2a93b;border-radius:6px}
+.zone::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.25) 10px 12px)}
+.nd{position:absolute;top:-4px;bottom:-4px;width:8px;margin-left:-4px;border-radius:4px;background:var(--ink)}
+.cups{display:flex;gap:8px;margin-bottom:12px}
+.cups svg{width:40px;height:40px;opacity:.25}.cups svg.on{opacity:1}
+/* cifrado */
+.code{font:600 clamp(30px,8vw,46px)/1.1 Fraunces,Georgia,serif;letter-spacing:.12em;color:var(--jam);text-align:center;margin:6px 0 18px}
+.in2{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--jam);background:var(--tile);color:var(--ink);font:600 22px/1 Outfit,sans-serif;text-transform:uppercase;padding:0 16px;margin-bottom:12px}
+.abc{font-size:15px;color:var(--soft);overflow-x:auto;white-space:nowrap;margin-top:8px}
+/* recompensa */
+.win{text-align:center}
+.big{width:120px;height:136px;margin:4px auto 10px;border-radius:18px;background:var(--jam);color:#ffe3a6;display:grid;place-items:center;font:600 84px/1 Fraunces,Georgia,serif}
+.win h3{font-size:26px;margin-bottom:6px}
+.riddle{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,3.4vw,22px);line-height:1.5;white-space:pre-line;margin:6px 0 14px;text-align:left}
+.hint{margin:10px 0 0;font-weight:600;color:var(--jam);text-align:left}
+.scan{margin:16px 0 0;font-size:15px;color:var(--soft);text-align:left}
+/* caja fuerte */
+.safe{background:#3a3236;color:#f4e6c8;border-radius:22px;padding:clamp(18px,4vw,30px);text-align:center;border:6px solid #565056}
+.safe h3{font-size:26px;margin-bottom:14px}
+.wh{display:flex;justify-content:center;gap:8px;margin-bottom:16px}
+.w{display:flex;flex-direction:column;align-items:center;gap:4px}
+.w button{width:52px;height:44px;border-radius:10px;border:0;background:#565056;color:#f4e6c8;display:grid;place-items:center}
+.w b{width:52px;height:60px;border-radius:10px;background:#f4e6c8;color:#3a3236;display:grid;place-items:center;font:600 34px/1 Fraunces,Georgia,serif}
+.safe .btn{background:#ffe3a6;color:#3a3236}
+.safe .msg{color:#ffb3c2}
+.opened{background:var(--jam);color:#ffe3a6;border-radius:22px;padding:clamp(22px,5vw,36px);text-align:center}
+.opened h3{font-size:clamp(44px,10vw,64px);margin-bottom:12px}
+.opened .riddle{color:#fff3d6;text-align:center}
+.opened .hint{color:#ffe3a6;text-align:center}
+.opened .btn{background:#ffe3a6;color:#a61b3a}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+<main class="band"><div id="app" aria-live="polite"></div></main>
+
+<style>
+footer{text-align:center;font-size:14px;color:var(--soft);padding:0 16px 32px}
+footer button{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px}
+</style>
+<footer><button type="button" id="reset">Empezar la misión de cero</button></footer>
+
+<script>
+{
+const SAVE='mision-papanoel';
+const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{s:[],open:false}}catch(e){return{s:[],open:false}}};
+const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(st))}catch(e){}};
+let st=load(),stop=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+
+const ICON={
+ arbol:'<svg viewBox="0 0 64 64"><path d="M32 4L16 26h8L12 42h10L8 56h48L42 42h10L40 26h8z" fill="#2f7d3a"/><rect x="28" y="56" width="8" height="6" rx="1" fill="#7a4a24"/><circle cx="27" cy="34" r="3" fill="#ffc21a"/><circle cx="38" cy="47" r="3" fill="#d1213f"/><circle cx="34" cy="22" r="2.5" fill="#ffc21a"/><circle cx="24" cy="49" r="2.5" fill="#ffc21a"/></svg>',
+ regalo:'<svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="30" rx="3" fill="#a61b3a"/><rect x="7" y="18" width="50" height="10" rx="3" fill="#c4304f"/><rect x="29" y="18" width="6" height="38" fill="#ffc21a"/><path d="M32 18c-6-10-16-9-14-2 1 3 8 3 14 2zM32 18c6-10 16-9 14-2-1 3-8 3-14 2z" fill="#ffc21a"/></svg>',
+ estrella:'<svg viewBox="0 0 64 64"><path d="M32 5l7.8 16.6 18.2 2.2-13.4 12.5 3.5 18L32 45.4 15.9 54.3l3.5-18L6 23.8l18.2-2.2z" fill="#ffc21a"/><path d="M32 14l4.6 9.8 10.7 1.3-7.9 7.3" fill="none" stroke="#fff3a6" stroke-width="3" stroke-linecap="round"/></svg>',
+ baston:'<svg viewBox="0 0 64 64"><path d="M38 58V22a10 10 0 0 0-20 0" fill="none" stroke="#e5c9c9" stroke-width="12" stroke-linecap="round"/><path d="M38 58V22a10 10 0 0 0-20 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M38 58V22a10 10 0 0 0-20 0" fill="none" stroke="#d1213f" stroke-width="9" stroke-dasharray="6 6"/></svg>',
+ campana:'<svg viewBox="0 0 64 64"><path d="M26 9c2-4 10-4 12 0" stroke="#a61b3a" stroke-width="4" fill="none"/><path d="M32 9c-11 0-16 9-16 20v10l-6 8h44l-6-8V29c0-11-5-20-16-20z" fill="#e3a628"/><path d="M22 29c0-7 3-12 8-14" stroke="#ffe08a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="32" cy="53" r="5" fill="#b37a12"/></svg>',
+ gorro:'<svg viewBox="0 0 64 64"><path d="M12 46C14 26 26 12 42 12c7 0 11 6 9 13-4-6-10-5-12 1l-5 20z" fill="#d1213f"/><rect x="7" y="43" width="42" height="11" rx="5.5" fill="#fff" stroke="#e5d6c6" stroke-width="2"/><circle cx="51" cy="28" r="6" fill="#fff" stroke="#e5d6c6" stroke-width="2"/></svg>'
+};
+const CUP='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8c-9 0-13 8-12 16 1 7 5 10 6 16 1 9 2 18 7 18s4-11 6-15c1-2 2-3 5-3s4 1 5 3c2 4 1 15 6 15s6-9 7-18c1-6 5-9 6-16 1-8-3-16-12-16-6 0-8 3-12 3s-6-3-12-3z" fill="currentColor"/></svg>';
+
+/* ---------- las cinco pruebas ---------- */
+const S=[
+ {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra que sabes de Navidad.',game:'quiz',letter:'R',
+  riddle:'Tengo hojas y no soy planta,\ncuento historias y no tengo garganta.\nUnos somos gordos y otros delgados,\nde aventuras, de amor o de crímenes enredados.\nVivimos de pie, en fila, en el salón:\nbusca entre nosotros tu siguiente misión.',hint:'En la librería, entre los libros.'},
+ {place:'La librería',story:'Entre tantos libros, Papá Noel ha desordenado una palabra: la de por dónde entra en todas las casas. Toca las letras en orden para formarla.',game:'anagrama',letter:'E',
+  riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nBusca detrás de mí o cerca de mi mando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
+ {place:'La televisión',story:'Tranquila, ahora sigue la película. Pero antes, encuentra las seis parejas navideñas.',game:'memoria',letter:'N',
+  riddle:'Mañana y noche me llenas de pasta\ny froto tus dientes hasta que dices «basta».\nVivo en el baño, metida en un vaso,\ncon mi pareja al lado, que no me deja ni un paso.\nSi quieres la cuarta prueba, no lo pienses más:\njunto a nosotros la encontrarás.',hint:'Junto a los cepillos de dientes.'},
+ {place:'Los cepillos de dientes',story:'Papá Noel quiere verte sonreír. Para la aguja justo en la zona dorada tres veces y tendrás una sonrisa de anuncio.',game:'cafe',letter:'O',
+  riddle:'Rubén los lleva todos los días y nunca se ven,\nlos hay de rayas, lisos y alguno con un agujero también.\nViven doblados en un cajón de su armario\n(o eso dice él, que lo de doblar no es diario).\nÁbrelo sin miedo, aunque te dé un poco de apuro:\nla última prueba está ahí dentro, te lo juro.',hint:'En el cajón de los calzoncillos de Rubén.'},
+ {place:'El cajón de Rubén',story:'Sí, has tenido que rebuscar entre los calzoncillos de Rubén. Papá Noel lo siente mucho. Última prueba: ha dejado un mensaje cifrado en el que cada letra está una posición más adelante en el abecedario. Descífralo.',game:'cifrado',letter:'S',riddle:'',hint:''}
+];
+const FINAL={riddle:'Tengo brazos y no doy abrazos,\nen mí veis pelis y echáis la siesta a ratos.\nEstoy en el salón, justo enfrente de la tele,\ny si te tumbas en mí, ya nadie te mueve.\nLevanta mis cojines uno a uno, sin prisa:\ndebajo de uno está tu regalo… y tu sonrisa.',hint:'Debajo de un cojín del sofá.'};
+const WORD='RENOS';
+
+/* ---------- juegos ---------- */
+const G={};
+G.quiz=(el,done)=>{
+ const Q=[['¿Cuántos renos tiran del trineo de Papá Noel, contando a Rudolph?',['Nueve','Siete','Doce'],0],
+  ['¿Desde qué plaza de Madrid se dan las campanadas de Nochevieja en televisión?',['Plaza Mayor','Puerta del Sol','Cibeles'],1],
+  ['¿Cómo se llaman los tres Reyes Magos?',['Melchor, Gaspar y Benito','Mateo, Gaspar y Baltasar','Melchor, Gaspar y Baltasar'],2]];
+ let i=0;
+ const draw=()=>{const [q,o,ok]=Q[i];
+  el.innerHTML=`<div class="count">Pregunta ${i+1} de 3</div><p class="q">${q}</p><div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${x}</button>`).join('')}</div><p class="msg" id="m"></p>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   if(+b.dataset.j===ok){i++;i<3?draw():done()}
+   else{b.classList.add('no');$('m').textContent='Casi. Prueba otra vez.';shake(b)}
+  })};
+ draw();
+};
+G.anagrama=(el,done)=>{
+ const W='CHIMENEA';let L=shuffle(W.split(''));while(L.join('')===W)L=shuffle(L);
+ let pick=[];
+ const draw=()=>{
+  el.innerHTML=`<div class="ans" id="ans">${pick.map((k,n)=>`<button type="button" class="t" data-a="${n}" aria-label="Quitar ${L[k]}">${L[k]}</button>`).join('')}</div>
+  <div class="pool">${L.map((c,k)=>`<button type="button" class="t" data-k="${k}" ${pick.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>
+  <div class="row" style="margin-top:16px;justify-content:center"><button type="button" class="btn ghost" id="clr">Borrar</button></div><p class="msg" id="m"></p>`;
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{pick.push(+b.dataset.k);check()});
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.a,1);draw()});
+  $('clr').onclick=()=>{pick=[];draw()};
+ };
+ const check=()=>{draw();if(pick.length===W.length){
+  if(pick.map(k=>L[k]).join('')===W)done();
+  else{$('m').textContent='Por ahí no entra Papá Noel. Otra vez.';shake($('ans'));setTimeout(()=>{pick=[];draw()},900)}}};
+ draw();
+};
+G.memoria=(el,done)=>{
+ const K=shuffle([...Object.keys(ICON),...Object.keys(ICON)]);let up=[],busy=false,got=0;
+ el.innerHTML=`<div class="mem">${K.map((k,i)=>`<button type="button" class="c" data-i="${i}" aria-label="Carta ${i+1}"><span class="b">?</span><span class="f">${ICON[k]}</span></button>`).join('')}</div><p class="msg" id="m">Parejas: 0 de 6</p>`;
+ el.querySelectorAll('.c').forEach(c=>c.onclick=()=>{
+  if(busy||c.classList.contains('up')||c.classList.contains('ok'))return;
+  c.classList.add('up');up.push(c);
+  if(up.length===2){busy=true;const [a,b]=up;
+   if(K[a.dataset.i]===K[b.dataset.i]){setTimeout(()=>{a.classList.replace('up','ok');b.classList.replace('up','ok');up=[];busy=false;got++;$('m').textContent=`Parejas: ${got} de 6`;if(got===6)setTimeout(done,500)},300)}
+   else setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');up=[];busy=false},850)}
+ });
+};
+G.cafe=(el,done)=>{
+ el.innerHTML=`<div class="cups" id="cups">${[0,1,2].map(()=>CUP).join('')}</div><div class="bar" id="bar"><div class="zone" id="zn"></div><div class="nd" id="nd"></div></div><div class="row" style="justify-content:center"><button type="button" class="btn" id="go">¡Ahora!</button></div><p class="msg" id="m">Toca cuando la aguja esté en la zona dorada.</p>`;
+ const slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let hits=0,pos=0,dir=1,speed=slow?.35:.55,zs=0,zw=.2,last=performance.now(),raf=0,alive=true;
+ const zone=()=>{zw=Math.max(.12,.2-hits*.03);zs=.08+Math.random()*(.84-zw);$('zn').style.left=zs*100+'%';$('zn').style.width=zw*100+'%'};
+ const tick=t=>{if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}$('nd').style.left=pos*100+'%';raf=requestAnimationFrame(tick)};
+ zone();raf=requestAnimationFrame(tick);
+ const msgs=['Uy, te has quedado corta.','Te has pasado frotando.','Casi, casi… otra vez.'];
+ $('go').onclick=()=>{
+  if(pos>=zs&&pos<=zs+zw){hits++;$('cups').children[hits-1].classList.add('on');$('m').textContent=hits<3?`¡Diente ${hits} reluciente!`:'¡Sonrisa perfecta!';
+   if(hits===3){alive=false;cancelAnimationFrame(raf);setTimeout(done,600)}else{speed+=slow?.08:.18;zone()}}
+  else{$('m').textContent=msgs[Math.floor(Math.random()*msgs.length)];shake($('bar'))}
+ };
+ return()=>{alive=false;cancelAnimationFrame(raf)};
+};
+G.cifrado=(el,done)=>{
+ const C='KVOUPT',A='JUNTOS';
+ el.innerHTML=`<div class="code">${C}</div><input class="in2" id="w" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tu respuesta" placeholder="Escribe la palabra">
+ <div class="row"><button type="button" class="btn" id="ok">Comprobar</button><button type="button" class="btn ghost" id="ab">Ver el abecedario</button></div>
+ <div class="abc" id="abc" hidden>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>Ojo: Papá Noel usa el abecedario sin la Ñ.</div><p class="msg" id="m"></p>`;
+ const go=()=>{const v=$('w').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(v===A)done();else{$('m').textContent=v?'Ese no es el mensaje. Pista: la K es en realidad una J.':'Escribe tu respuesta primero.';shake($('w'))}};
+ $('ok').onclick=go;$('w').onkeydown=e=>{if(e.key==='Enter')go()};
+ $('ab').onclick=()=>{$('abc').hidden=!$('abc').hidden};
+};
+
+/* ---------- caja fuerte ---------- */
+const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const UP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DN='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function safe(el){
+ if(st.open)return opened(el,false);
+ const v=[0,0,0,0,0];
+ el.innerHTML=`<div class="safe" id="sf"><h3>La caja fuerte de Papá Noel</h3><p style="margin:0 0 16px">Pon las cinco letras en orden.</p><div class="wh">${v.map((x,i)=>`<div class="w"><button type="button" data-u="${i}" aria-label="Letra ${i+1} arriba">${UP}</button><b id="l${i}">A</b><button type="button" data-d="${i}" aria-label="Letra ${i+1} abajo">${DN}</button></div>`).join('')}</div><button type="button" class="btn" id="try">Abrir la caja</button><p class="msg" id="m"></p></div>`;
+ const set=i=>{$('l'+i).textContent=AL[v[i]]};
+ el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;v[i]=(v[i]+1)%26;set(i)});
+ el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;v[i]=(v[i]+25)%26;set(i)});
+ $('try').onclick=()=>{if(v.map(i=>AL[i]).join('')===WORD){st.open=true;store();opened(el,true)}else{$('m').textContent='Código incorrecto. Revisa tus letras.';shake($('sf'))}};
+}
+function opened(el,party){
+ el.innerHTML=`<div class="opened pop"><h3>¡Caja abierta!</h3><p style="margin:0 0 6px">Lo has conseguido. Dentro de la caja fuerte solo hay una última adivinanza:</p><p class="riddle">${FINAL.riddle}</p><button type="button" class="btn" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${FINAL.hint}</p></div>`;
+ $('h').onclick=()=>{$('hh').hidden=false};
+ if(party&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const c=document.createElement('div');c.className='conf';const col=['#a61b3a','#ffe3a6','#ff8a1f','#3f7d2c','#ffffff'];
+  for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=col[i%5];p.style.animationDelay=Math.random()*.8+'s';c.appendChild(p)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+ }
+}
+
+/* ---------- pantallas ---------- */
+function slots(){$('slots').innerHTML=WORD.split('').map((c,i)=>`<span class="${st.s.includes(i)?'got':''}" aria-label="Letra ${i+1}${st.s.includes(i)?': '+c:', sin conseguir'}">${st.s.includes(i)?c:i+1}</span>`).join('')}
+function reward(i){
+ const s=S[i];
+ return `<div class="box win pop"><div class="big">${s.letter}</div><h3>Letra ${i+1} de 5 conseguida</h3>${i<4?`<p class="riddle">${s.riddle}</p><button type="button" class="btn ghost" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${s.hint}</p><p class="scan">Cuando encuentres el siguiente código, escanéalo con la cámara del móvil.</p>`:'<p style="margin:6px 0 0">Ya tienes las cinco. Ahora, la caja fuerte.</p>'}</div>${i===4?'<div class="box" style="padding:0;background:none" id="safe"></div>':''}`;
+}
+function station(i){
+ const s=S[i],app=$('app');
+ app.innerHTML=`<p class="kick">Prueba ${i+1} de 5 · ${s.place}</p><h2>${['La misión','El desorden','Pausa publicitaria','Sonrisa de anuncio','Mensaje cifrado'][i]}</h2><p class="story">${s.story}</p><div id="zone"></div>`;
+ const z=$('zone');
+ const win=()=>{if(!st.s.includes(i)){st.s.push(i);store()}slots();z.innerHTML=reward(i);
+  const h=$('h');if(h)h.onclick=()=>{$('hh').hidden=false};
+  if(i===4)safe($('safe'));
+  z.scrollIntoView({behavior:'smooth',block:'start'})};
+ if(st.s.includes(i)){z.innerHTML=reward(i);const h=$('h');if(h)h.onclick=()=>{$('hh').hidden=false};if(i===4)safe($('safe'));return}
+ const box=document.createElement('div');box.className='box';z.appendChild(box);
+ stop=G[s.game](box,win)||null;
+}
+function cover(){
+ $('app').innerHTML=`<p class="kick">Navidad 2026</p><h2>Una misión para Cristina</h2><p class="story">Papá Noel ha escondido tu regalo en casa. Para encontrarlo tendrás que superar cinco pruebas, una por cada código escondido. La primera te espera en el árbol de Navidad: escanéala con la cámara del móvil.</p><div class="box"><p style="margin:0 0 14px">¿Ya tienes el primer código delante? También puedes empezar desde aquí.</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#prueba-1">Empezar la misión</a></div>`;
+}
+function route(){
+ if(stop){stop();stop=null}
+ const m=/^#prueba-([1-5])$/.exec(location.hash);
+ m?station(+m[1]-1):cover();
+ slots();window.scrollTo(0,0);
+}
+let armed=0;$('reset').onclick=()=>{const b=$('reset');if(!armed){armed=1;b.textContent='¿Seguro? Toca otra vez para borrar el progreso';setTimeout(()=>{armed=0;b.textContent='Empezar la misión de cero'},4000);return}armed=0;b.textContent='Empezar la misión de cero';st={s:[],open:false};store();location.hash='';route()};
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
