@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#2b0b14" media="(prefers-color-scheme: dark)">
 <title>Un año de brunch</title>
 <meta name="claude:search" content="Una página regalo con un sobre que se abre y una carta, seguida de un calendario de doce brunch, uno por mes. Cada mes se desvela un sitio nuevo con su barrio, dirección, enlace al mapa y un plan para después. Estilo de tarjeta de Navidad ilustrada en rojo frambuesa y amarillo mantequilla.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%228%22%20y%3D%2226%22%20width%3D%2248%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23d7263d%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2218%22%20width%3D%2254%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%23ef4058%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2218%22%20width%3D%228%22%20height%3D%2240%22%20fill%3D%22%23f5b82e%22%2F%3E%3Cpath%20d%3D%22M32%2018c-6-11-18-12-17-5%201%205%209%205%2017%205zM32%2018c6-11%2018-12%2017-5-1%205-9%205-17%205z%22%20fill%3D%22%23f5b82e%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
@@ -62,6 +63,8 @@ const ART={
  bauble:(fill,txt,ink='#fff',dim=false)=>`<svg viewBox="0 0 60 70" aria-hidden="true"><rect x="23" y="4" width="14" height="10" rx="2" fill="${dim?'rgba(255,243,214,.5)':'#e6c36a'}"/><circle cx="30" cy="40" r="26" fill="${dim?'none':fill}" ${dim?'stroke="rgba(255,243,214,.7)" stroke-width="2.5" stroke-dasharray="5 5"':''}/>${dim?'':`<ellipse cx="21" cy="30" rx="7" ry="10" transform="rotate(30 21 30)" fill="#fff" opacity=".28"/>`}<text x="30" y="49" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="26" fill="${ink}">${txt}</text></svg>`,
  flake:`<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a} 20 20)"><path d="M20 3v34M15 7l5 5 5-5M15 33l5-5 5 5"/></g>`).join('')}</g></svg>`,
  holly:`<svg viewBox="-20 -14 40 24" aria-hidden="true">${holly(0,0,1)}</svg>`,
+ elf:`<svg viewBox="0 0 90 80" aria-hidden="true"><path d="M14 52c-8-2-12 4-8 9 4 4 10 2 12-2zM76 52c8-2 12 4 8 9-4 4-10 2-12-2z" fill="#f2b48a"/><circle cx="45" cy="56" r="26" fill="#f6c9a0"/><path d="M18 46C20 22 36 6 60 4c-4 8-2 16 4 24 4 6 8 12 8 18z" fill="${C.green}"/><path d="M18 46c18-8 36-8 54 0" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="5" r="6" fill="${C.gold}"/><circle cx="36" cy="56" r="3.6" fill="${C.ink}"/><circle cx="54" cy="56" r="3.6" fill="${C.ink}"/><circle cx="37" cy="54.8" r="1.2" fill="#fff"/><circle cx="55" cy="54.8" r="1.2" fill="#fff"/><circle cx="29" cy="64" r="4.5" fill="${C.pink}" opacity=".7"/><circle cx="61" cy="64" r="4.5" fill="${C.pink}" opacity=".7"/><path d="M38 66q7 7 14 0" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ boxers:(fill,dot)=>`<svg viewBox="0 0 90 74" aria-hidden="true"><path d="M12 14h66l8 52a4 4 0 0 1-4 4H54L45 40l-9 30H8a4 4 0 0 1-4-4z" fill="${fill}"/><rect x="10" y="6" width="70" height="12" rx="3" fill="${dot}"/><g fill="${dot}"><circle cx="24" cy="32" r="3.2"/><circle cx="40" cy="28" r="3.2"/><circle cx="58" cy="30" r="3.2"/><circle cx="72" cy="40" r="3.2"/><circle cx="18" cy="50" r="3.2"/><circle cx="66" cy="56" r="3.2"/><circle cx="30" cy="60" r="3.2"/></g></svg>`,
  star:`<svg viewBox="0 0 40 40" aria-hidden="true">${star(20,21,18,C.gold)}</svg>`,
  wrap:(i)=>{const W=[[C.red,C.gold,'dots'],[C.green,C.red,'stripes'],[C.gold,C.red2,'stars'],[C.blue,C.white,'dots'],['#c44d9a',C.gold,'stripes'],[C.gold,C.green2,'dots'],[C.green2,C.gold,'dots'],[C.red2,C.white,'stripes'],['#ff7a3d',C.green2,'stars'],[C.green,C.white,'dots'],[C.blue,C.red,'stripes'],[C.red,C.white,'stars']][i%12];
   const [bg,rb,pt]=W,id='w'+i;
@@ -93,8 +96,10 @@ function snow(cv,{n=46}={}){
 }
 </script>
 <style>
-:root{color-scheme:light dark;--m:1;--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22translate%2834%2040%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28130%20118%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20fill-opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M120%2030l3%207%207%201-5%205%201.5%207-6.5-3.5-6.5%203.5%201.5-7-5-5%207-1z%22%2F%3E%3Cpath%20d%3D%22M50%20140l2%205%205%20.5-4%203.5%201%205-4-2.5-4%202.5%201-5-4-3.5%205-.5z%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2284%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2260%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%22100%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22160%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--hero:light-dark(#b81d3c,#4a0d1c);--heroInk:light-dark(#fff3d6,#ffe3a6);--band:light-dark(#1f6a3c,#0f3320);--ink:light-dark(#2a0f16,#fbe9d6);--soft:light-dark(#6b3a44,#d9b8a8);--card:light-dark(#ffffff,#36141d);--jam:light-dark(#a61b3a,#ff8aa3);--lock:light-dark(#a61b3a,#4d1726);--lockInk:light-dark(#ffe8ad,#ffd98a);--line:light-dark(#efc04f,#5c2433);--shadow:light-dark(rgba(42,15,22,.22),rgba(0,0,0,.5))}
+:root{color-scheme:light dark;--m:1;--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22translate%2834%2040%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28130%20118%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20fill-opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M120%2030l3%207%207%201-5%205%201.5%207-6.5-3.5-6.5%203.5%201.5-7-5-5%207-1z%22%2F%3E%3Cpath%20d%3D%22M50%20140l2%205%205%20.5-4%203.5%201%205-4-2.5-4%202.5%201-5-4-3.5%205-.5z%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2284%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2260%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%22100%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22160%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--hero:#b81d3c;--heroInk:#fff3d6;--band:#1f6a3c;--ink:#2a0f16;--soft:#6b3a44;--card:#ffffff;--jam:#a61b3a;--lock:#a61b3a;--lockInk:#ffe8ad;--line:#efc04f;--lkbg:#fff6df;--shadow:rgba(42,15,22,.22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:#4a0d1c;--heroInk:#ffe3a6;--band:#0f3320;--ink:#fbe9d6;--soft:#d9b8a8;--card:#36141d;--jam:#ff8aa3;--lock:#4d1726;--lockInk:#ffd98a;--line:#5c2433;--lkbg:#2a171d;--shadow:rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--hero:#4a0d1c;--heroInk:#ffe3a6;--band:#0f3320;--ink:#fbe9d6;--soft:#d9b8a8;--card:#36141d;--jam:#ff8aa3;--lock:#4d1726;--lockInk:#ffd98a;--line:#5c2433;--lkbg:#2a171d;--shadow:rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){:root{--m:0}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -253,7 +258,7 @@ button{font:inherit}
 @keyframes stampIn{from{opacity:0;transform:rotate(calc(-14deg - 16deg*var(--m))) scale(calc(1 + .7*var(--m)))}}
 .stamp.away{animation:stampOut .18s ease-in forwards}
 @keyframes stampOut{to{opacity:0;transform:rotate(-14deg) scale(calc(1 - .1*var(--m)))}}
-.m.lk{background:light-dark(#fff6df,#2a171d);color:var(--ink);align-items:center;justify-content:center;text-align:center;cursor:default;gap:4px}
+.m.lk{background:var(--lkbg);color:var(--ink);align-items:center;justify-content:center;text-align:center;cursor:default;gap:4px}
 .m.lk .mes{color:var(--jam);font-size:32px;font-style:normal;font-weight:600;text-transform:capitalize;letter-spacing:-.02em}
 .m.lk svg{width:126px;height:116px;transform-origin:50% 100%}
 .m.lk p{font-size:15px;color:var(--soft)}
@@ -405,6 +410,8 @@ const KEY='brunch2027-hechos',KO='brunch2027-sobre';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* para Rubén: abrir la web con #reiniciar al final vuelve a cerrar el sobre y borra los «hechos» de este móvil */
+if(location.hash==='#reiniciar'){try{localStorage.removeItem(KEY);localStorage.removeItem(KO)}catch(e){}history.replaceState(null,'',location.pathname)}
 let hechos=get(KEY)||[];
 const preview=location.hash==='#vista-previa';
 const t0=new Date();t0.setHours(0,0,0,0);
@@ -418,10 +425,10 @@ function card(d,i){
   const when=i===0?'el día de Navidad':'el 1 de '+M[i];
   return `<article class="m lk" data-l="${i}" aria-label="${M[i]}, sitio sorpresa">${ART.wrap(i)}<div class="mes">${M[i]}</div><p>Sitio sorpresa. Se desvela ${when}.</p></article>`;
  }
- const now=t0.getFullYear()===2027&&t0.getMonth()===i;
+ const now=(t0.getFullYear()===2027&&t0.getMonth()===i)||(i===0&&t0.getFullYear()===2026);
  const done=hechos.includes(i);
  return `<article class="m${now?' now':''}${done?' done':''}" id="m${i}">
-  ${now?'<span class="tag">Este mes</span>':''}
+  ${now?`<span class="tag">${t0.getFullYear()===2026?'El primero':'Este mes'}</span>`:''}
   ${done?'<div class="stamp">¡Hecho!</div>':''}
   <div class="mes">${M[i][0].toUpperCase()+M[i].slice(1)}</div>
   <h3>${d.n}</h3>
