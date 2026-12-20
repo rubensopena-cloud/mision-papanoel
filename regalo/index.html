@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Una página regalo con un sobre que se abre y una carta, seguida de un calendario de doce brunch, uno por mes. Cada mes se desvela un sitio nuevo con su barrio, dirección, enlace al mapa y un plan para después. Estilo de tarjeta de Navidad ilustrada en rojo frambuesa y amarillo mantequilla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
 <script>(()=>{
  /* Muelles al estilo Apple: amortiguación + respuesta, convertidos a curvas CSS linear() */
  const curve=(z,r)=>{
@@ -74,7 +74,7 @@ button{font:inherit}
 #top .wrap>div:first-child{position:relative;z-index:2}
 .stage{position:relative;display:grid;justify-items:center;align-items:start;gap:16px;min-height:340px;padding-top:min(39vw,175px)}
 .stage.opened{padding-top:clamp(8px,3vw,24px)}
-.env,.carta{grid-area:1/1}.hint{grid-area:2/1;margin:0}
+.env,.carta{grid-area:1/1}.hint,.next{grid-area:2/1;margin:0}
 /* el sobre: se abre tocándolo o tirando de la carta hacia arriba */
 .env{position:relative;width:min(440px,100%);aspect-ratio:400/270;cursor:grab;border:0;padding:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s var(--smooth,ease)}
 @media (hover:hover){.env:hover{transform:rotate(-1.5deg) scale(1.015)}}
@@ -82,10 +82,11 @@ button{font:inherit}
 .env .e{position:absolute;inset:0;perspective:900px}
 .env svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .env .back{z-index:0}
-.env .paper{position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:1;background:#fffdf8;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:7% 8%;text-align:left;will-change:transform}
-.env .paper b{display:block;font:italic 500 clamp(15px,4.4vw,20px)/1 Fraunces,Georgia,serif;color:#2a0f16;margin-bottom:9%}
-.env .paper i{display:block;height:5px;border-radius:3px;background:#efe3cf;margin-bottom:7%}
-.env .paper i:nth-child(3){width:86%}.env .paper i:nth-child(5){width:64%}
+.env .paper{position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:1;background:#fff6df;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:7% 8%;text-align:left;will-change:transform}
+.env .paper u{display:block;width:38%;height:4px;margin:0 0 9% auto;border-radius:2px;background:rgba(138,74,90,.28)}
+.env .paper b{display:block;font:400 clamp(15px,4.4vw,20px)/1 Fraunces,Georgia,serif;color:#4a1024;margin-bottom:8%}
+.env .paper i{display:block;height:5px;border-radius:3px;background:rgba(74,16,36,.13);margin-bottom:7%}
+.env .paper i:nth-of-type(2){width:86%}.env .paper i:nth-of-type(4){width:64%}
 .env .front{z-index:2;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.04))}
 .env .flap{z-index:3;transform-origin:50% 0;will-change:transform}
 .env.shut .flap{transition:transform .5s var(--smooth,ease)}
@@ -94,16 +95,33 @@ button{font:inherit}
 .env.gone{display:none}
 .hint{text-align:center;font-size:15px;opacity:.85;transition:opacity .2s}
 .hint.off{opacity:0}
-.carta{display:none;width:min(460px,100%);background:#fffdf8;color:#2a0f16;border-radius:8px;padding:clamp(24px,5vw,38px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -20px rgba(0,0,0,.45);transform-origin:50% 0}
+.carta{display:none;width:min(460px,100%);position:relative;color:#4a1024;border-radius:2px;padding:clamp(26px,7vw,44px) clamp(24px,7vw,46px) clamp(24px,6vw,38px);transform-origin:50% 0;
+ background-color:#fff6df;
+ /* doblada en tres para caber en el sobre: dos pliegues y un panel central un poco más hundido */
+ background-image:
+  linear-gradient(to bottom,transparent calc(33.33% - 14px),rgba(74,16,36,.05) calc(33.33% - 1px),rgba(74,16,36,.11) 33.33%,rgba(255,255,255,.9) calc(33.33% + 1px),rgba(255,255,255,0) calc(33.33% + 14px)),
+  linear-gradient(to bottom,transparent calc(66.66% - 14px),rgba(74,16,36,.05) calc(66.66% - 1px),rgba(74,16,36,.11) 66.66%,rgba(255,255,255,.9) calc(66.66% + 1px),rgba(255,255,255,0) calc(66.66% + 14px)),
+  linear-gradient(to bottom,rgba(255,255,255,.4),rgba(255,255,255,0) 33.33%,rgba(74,16,36,.03) 33.34%,rgba(74,16,36,0) 66.66%,rgba(255,255,255,.3) 66.67%,rgba(255,255,255,0));
+ box-shadow:0 1px 1px rgba(60,10,20,.14),0 3px 8px -3px rgba(60,10,20,.25),0 34px 56px -30px rgba(25,0,8,.7)}
 .carta.show{display:block}
 .carta.fade{animation:rise .3s ease both}
-.carta p{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:0 0 14px}
-.carta.grow p,.carta.grow .go{animation:ink .5s ease-out both}
+.carta p{font:400 clamp(18px,4.7vw,20px)/1.62 Fraunces,Georgia,serif;font-optical-sizing:auto;margin:0 0 .9em;text-wrap:pretty}
+.carta .fecha{font:italic 400 15px/1.3 Fraunces,Georgia,serif;color:#8a4a5a;text-align:right;margin:0 0 1.8em}
+.carta .saludo{margin-bottom:.55em}
+.carta .cierre{margin:1.3em 0 0}
+.carta .firma{display:block;width:max-content;margin:-.12em 0 0 auto;padding:.18em .35em .1em .5em;font:400 clamp(58px,16vw,70px)/1 "Herr Von Muellerhoff","Snell Roundhand","Apple Chancery",cursive;color:#4a1024;transform:rotate(-6deg);transform-origin:100% 50%}
+.carta .pd{font:italic 400 16px/1.5 Fraunces,Georgia,serif;color:#6e2a3e;margin:.6em 0 0}
+.carta.grow :is(.fecha,p){animation:ink .55s ease-out both}
 @keyframes ink{from{opacity:0}}
-.carta.grow p:nth-child(2){animation-delay:.08s}.carta.grow p:nth-child(3){animation-delay:.16s}.carta.grow p:nth-child(4){animation-delay:.24s}.carta.grow p:nth-child(5){animation-delay:.3s}.carta.grow .go{animation-delay:.36s}
-.carta .firma{text-align:right;margin:18px 0 0;color:#a61b3a}
-.carta .go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:600 16px/1 system-ui,-apple-system,sans-serif;color:#a61b3a;text-decoration:none;transition:transform .12s ease-out}
-.carta .go:active{transform:scale(.96)}
+.carta.grow p.saludo{animation-delay:.08s}.carta.grow p:nth-of-type(2){animation-delay:.16s}.carta.grow p.cierre{animation-delay:.3s}.carta.grow p.pd{animation-delay:1.7s}
+/* lo único que llama la atención: la firma se escribe sola */
+.carta.grow .firma{animation:write 1.05s cubic-bezier(.5,.08,.3,1) .65s both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.carta.grow .firma{animation:ink .3s ease both}.carta.grow p.pd,.stage.just .next{animation-delay:0s}}
+.next{display:none;justify-self:center;min-height:48px;padding:0 26px;border-radius:24px;background:#ffe3a6;color:#a61b3a;font:600 16px/48px system-ui,-apple-system,sans-serif;text-decoration:none;transition:transform .12s ease-out}
+.next:active{transform:scale(.96)}
+.stage.opened .next{display:block}
+.stage.just .next{animation:ink .5s ease-out 1.9s both}
 @media(max-width:760px){#top .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{min-height:300px}.stage.opened{min-height:0}}
 </style>
 <header id="top" class="band">
@@ -117,7 +135,7 @@ button{font:inherit}
    <button class="env" id="env" type="button" aria-label="Abrir el sobre">
     <span class="e" id="envIn">
      <svg class="back" viewBox="0 0 400 270" aria-hidden="true"><rect width="400" height="270" rx="10" fill="#e3ab4c"/><path d="M0 8 L200 150 L400 8" fill="none" stroke="#c98f33" stroke-width="2"/></svg>
-     <span class="paper" id="paper" aria-hidden="true"><b>Cristina:</b><i></i><i></i><i></i><i></i></span>
+     <span class="paper" id="paper" aria-hidden="true"><u></u><b>Cristina:</b><i></i><i></i><i></i><i></i></span>
      <svg class="front" viewBox="0 0 400 270" aria-hidden="true">
       <path d="M0 10 L200 158 L0 270 Z" fill="#f3c96b"/>
       <path d="M400 10 L200 158 L400 270 Z" fill="#efc160"/>
@@ -136,13 +154,14 @@ button{font:inherit}
    </button>
    <p class="hint" id="hint">Toca el sobre o tira de la carta hacia arriba</p>
    <div class="carta" id="carta" aria-live="polite">
-    <p>Cristina:</p>
-    <p>Este año no te regalo una cosa, te regalo doce mañanas. Una al mes, tú y yo, sin despertador y sin prisa, perdiéndonos por el centro de Madrid con un café y algo rico delante.</p>
-    <p>Cada mes se desvela un sitio nuevo. El de enero ya puedes verlo; los demás, no hagas trampas.</p>
-    <p>Feliz Navidad.</p>
-    <p class="firma">Rubén</p>
-    <a class="go" href="#calendario">Ver nuestro calendario ↓</a>
+    <div class="fecha">Madrid, 25 de diciembre de 2026</div>
+    <p class="saludo">Cristina:</p>
+    <p>Este año no te regalo una cosa, te regalo doce mañanas. Una al mes, tú y yo, sin despertador y sin prisa, perdiéndonos por el centro de Madrid con un café y algo rico delante. Cada mes se desvela un sitio nuevo.</p>
+    <p class="cierre">Feliz Navidad.</p>
+    <span class="firma">Rubén</span>
+    <p class="pd">P. D.: El de enero ya puedes verlo; los demás, no hagas trampas.</p>
    </div>
+   <a class="next" href="#calendario">Ver nuestro calendario</a>
   </div>
  </div>
 </header>
@@ -402,12 +421,12 @@ function finish(){
  if(done)return;done=true;put(KO,1);buzz(12);
  const pr=paper.getBoundingClientRect(),stage=document.getElementById('stage'),sr=stage.getBoundingClientRect(),er=env.getBoundingClientRect();
  if(!RM.matches)Object.assign(env.style,{position:'absolute',left:er.left-sr.left+'px',top:er.top-sr.top+'px',width:er.width+'px'});
- hint.style.display='none';stage.classList.add('opened');carta.classList.add('show');
+ hint.style.display='none';stage.classList.add('opened','just');carta.classList.add('show');
  if(RM.matches){env.classList.add('gone');carta.classList.add('fade');return}
  /* la carta de verdad nace exactamente donde está el papel y se despliega hasta su tamaño */
  const cr=carta.getBoundingClientRect(),k=pr.width/cr.width,dx=pr.left+pr.width/2-(cr.left+cr.width/2),dy=pr.top-cr.top;
  paper.style.visibility='hidden';carta.classList.add('grow');env.classList.add('out');
- try{carta.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,borderRadius:'4px'},{transform:'none',borderRadius:'8px'}],{duration:SPR.smooth.d*1250,easing:EZ('smooth')})}catch(x){}
+ try{carta.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:'none'}],{duration:SPR.smooth.d*1250,easing:EZ('smooth')})}catch(x){}
  setTimeout(()=>{env.classList.add('gone')},340);
 }
 function openTo(v=0){
