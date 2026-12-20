@@ -179,6 +179,8 @@ button{font:inherit;cursor:pointer}
 .pk .hi span{font-size:32px;color:#3a3236}
 .pk:focus-visible{outline:3px solid #ffe3a6;outline-offset:2px}
 .safe .btn{background:#ffe3a6;color:#3a3236}
+.safe .btn.ghost{background:none;color:#ffe3a6;border:2px solid #ffe3a6}
+.safe .hint{color:#ffe3a6;text-align:center}
 .safe .msg{color:#ffb3c2}
 .safe.ok .sel{background:#ffd45c}
 .safe.ok{animation:out .4s ease-in forwards}
@@ -229,15 +231,15 @@ const CUP='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8c-9 0-13 8-
 
 /* ---------- las cinco pruebas ---------- */
 const S=[
- {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra que sabes de Navidad.',game:'quiz',letter:'R',
+ {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra que sabes de Navidad.',game:'quiz',letter:'O',
   riddle:'Tengo hojas y no soy planta,\ncuento historias y no tengo garganta.\nUnos somos gordos y otros delgados,\nde aventuras, de amor o de crímenes enredados.\nVivimos de pie, en fila, en un estante:\nbusca entre nosotros, que la misión sigue adelante.',hint:'En la librería, entre los libros.'},
- {place:'La librería',story:'Entre tantos libros, Papá Noel ha desordenado una palabra: la de por dónde entra en todas las casas. Toca las letras en orden para formarla.',game:'anagrama',letter:'E',
+ {place:'La librería',story:'Entre tantos libros, Papá Noel ha desordenado una palabra: la de por dónde entra en todas las casas. Toca las letras en orden para formarla.',game:'anagrama',letter:'S',
   riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nSi ya sabes quién soy, no te quedes mirando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
- {place:'La televisión',story:'Tranquila, ahora sigue la película. Pero antes, encuentra las seis parejas navideñas.',game:'memoria',letter:'N',
+ {place:'La televisión',story:'Tranquila, ahora sigue la película. Pero antes, encuentra las seis parejas navideñas.',game:'memoria',letter:'R',
   riddle:'Mañana y noche me llenas de pasta\ny froto tus dientes hasta que dices «basta».\nTengo el pelo tieso y nunca me peino,\ny paso el día de pie junto a mi compañero.\nSi quieres la cuarta prueba, no te lo pienses más:\nmira debajo de donde descansamos y la encontrarás.',hint:'Debajo del posacepillos de dientes.'},
- {place:'Los cepillos de dientes',story:'Papá Noel quiere verte sonreír. Para la aguja justo en la zona dorada tres veces y tendrás una sonrisa de anuncio.',game:'cafe',letter:'O',
+ {place:'Los cepillos de dientes',story:'Papá Noel quiere verte sonreír. Para la aguja justo en la zona dorada tres veces y tendrás una sonrisa de anuncio.',game:'cafe',letter:'N',
   riddle:'Rubén se los pone cada día y no se ven,\ncasi todos son negros, y alguno amarillo o rojo también.\nLos de colores, ya lo sé, te parecen un horror,\npero él jura que le dan suerte y buen humor.\nBusca dónde descansan cuando no los lleva puestos:\nla última prueba duerme entre todos estos.',hint:'En la cómoda, en el cajón de los calzoncillos de Rubén.'},
- {place:'El cajón de Rubén',story:'Sí, has tenido que rebuscar entre los calzoncillos de Rubén. Papá Noel lo siente mucho. Última prueba: ha dejado un mensaje cifrado en el que cada letra está una posición más adelante en el abecedario. Descífralo.',game:'cifrado',letter:'S',riddle:'',hint:''}
+ {place:'El cajón de Rubén',story:'Sí, has tenido que rebuscar entre los calzoncillos de Rubén. Papá Noel lo siente mucho. Última prueba: ha dejado un mensaje cifrado en el que cada letra está una posición más adelante en el abecedario. Descífralo.',game:'cifrado',letter:'E',riddle:'',hint:''}
 ];
 const FINAL={riddle:'Tengo brazos, pero no sé dar abrazos;\ntengo patas, y nunca he dado dos pasos.\nConmigo empiezan muchas pelis de domingo,\ny Rubén nunca ve el final: se queda frito.\nMete la mano bajo mis cojines, sin prisa:\ndebajo de uno hay un regalo… y una sonrisa.',hint:'Debajo de un cojín del sofá.'};
 const WORD='RENOS';
@@ -327,9 +329,9 @@ const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ',R=44;
 const UP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DN='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* una rueda tipo selector de iOS: sigue al dedo 1:1, proyecta la inercia y se asienta con un muelle */
-function wheel(pk){
+function wheel(pk,k0=0){
  const lo=pk.querySelector('.lo'),hi=pk.querySelector('.hi');
- let p=26,target=26,anim=null,shown=0,lastBuzz=0,drag=null;
+ let p=26+k0,target=26+k0,anim=null,shown=k0,lastBuzz=0,drag=null;
  const mod=n=>((Math.round(n)%26)+26)%26;
  const paint=()=>{lo.style.transform=`translate3d(0,${R-p*R}px,0)`;hi.style.transform=`translate3d(0,${-p*R}px,0)`;
   const k=mod(p);if(k!==shown){shown=k;pk.setAttribute('aria-valuenow',k+1);pk.setAttribute('aria-valuetext',AL[k]);const t=performance.now();if(t-lastBuzz>45){lastBuzz=t;buzz(4)}}};
@@ -362,13 +364,14 @@ function wheel(pk){
 function safe(el){
  if(st.open)return opened(el,false);
  const cells=(AL+AL+AL).split('').map(c=>`<span>${c}</span>`).join('');
- el.innerHTML=`<div class="safe" id="sf"><h3>La caja fuerte de Papá Noel</h3><p class="sub">Gira las cinco ruedas con el dedo hasta formar la palabra.</p><div class="wh">${[0,1,2,3,4].map(i=>`<div class="w"><button type="button" class="ar" data-u="${i}" aria-label="Letra ${i+1}: siguiente">${UP}</button><div class="pk" id="pk${i}" role="spinbutton" tabindex="0" aria-label="Letra ${i+1}" aria-valuemin="1" aria-valuemax="26" aria-valuenow="1" aria-valuetext="A"><div class="sel"></div><div class="strip lo" aria-hidden="true">${cells}</div><div class="hiw" aria-hidden="true"><div class="strip hi">${cells}</div></div></div><button type="button" class="ar" data-d="${i}" aria-label="Letra ${i+1}: anterior">${DN}</button></div>`).join('')}</div><button type="button" class="btn" id="try">Abrir la caja</button><p class="msg" id="m"></p></div>`;
- const W=[0,1,2,3,4].map(i=>wheel($('pk'+i)));
+ el.innerHTML=`<div class="safe" id="sf"><h3>La caja fuerte de Papá Noel</h3><p class="sub">Tus cinco letras están desordenadas. Gira las ruedas con el dedo hasta ordenarlas y formar una palabra de Navidad.</p><div class="wh">${[0,1,2,3,4].map(i=>`<div class="w"><button type="button" class="ar" data-u="${i}" aria-label="Letra ${i+1}: siguiente">${UP}</button><div class="pk" id="pk${i}" role="spinbutton" tabindex="0" aria-label="Letra ${i+1}" aria-valuemin="1" aria-valuemax="26" aria-valuenow="${AL.indexOf(S[i].letter)+1}" aria-valuetext="${S[i].letter}"><div class="sel"></div><div class="strip lo" aria-hidden="true">${cells}</div><div class="hiw" aria-hidden="true"><div class="strip hi">${cells}</div></div></div><button type="button" class="ar" data-d="${i}" aria-label="Letra ${i+1}: anterior">${DN}</button></div>`).join('')}</div><div class="row" style="justify-content:center"><button type="button" class="btn" id="try">Abrir la caja</button><button type="button" class="btn ghost" id="sh">¿Atascada? Ver pista</button></div><p class="hint" id="shh" hidden>Son los que tiran del trineo de Papá Noel.</p><p class="msg" id="m"></p></div>`;
+ const W=[0,1,2,3,4].map(i=>wheel($('pk'+i),AL.indexOf(S[i].letter)));
+ $('sh').onclick=()=>{$('shh').hidden=false};
  el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>W[+b.dataset.u].step(1));
  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>W[+b.dataset.d].step(-1));
  $('try').onclick=()=>{
   if(W.map(w=>w.val()).join('')===WORD){st.open=true;store();buzz([20,40,30]);$('sf').classList.add('ok');setTimeout(()=>opened(el,true),RM.matches?0:380)}
-  else{$('m').textContent='Código incorrecto. Revisa tus letras.';shake($('sf'));buzz(ERR)}};
+  else{$('m').textContent='Esa palabra no abre la caja. Prueba con tus cinco letras en otro orden.';shake($('sf'));buzz(ERR)}};
 }
 function opened(el,party){
  el.innerHTML=`<div class="opened${party?' party':''}"><h3>¡Caja abierta!</h3><p style="margin:0 0 8px">Lo has conseguido. Dentro de la caja fuerte solo hay una última adivinanza:</p><p class="riddle">${lines(FINAL.riddle)}</p><button type="button" class="btn" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${FINAL.hint}</p></div>`;
@@ -385,7 +388,7 @@ function opened(el,party){
 /* ---------- pantallas ---------- */
 let had=st.s.slice();
 function slots(){
- const html=WORD.split('').map((c,i)=>{const g=st.s.includes(i),n=g&&!had.includes(i);return `<span class="${g?'got':''}${n?' new':''}" aria-label="Letra ${i+1}${g?': '+c:', sin conseguir'}">${g?c:i+1}</span>`}).join('');
+ const html=S.map(x=>x.letter).map((c,i)=>{const g=st.s.includes(i),n=g&&!had.includes(i);return `<span class="${g?'got':''}${n?' new':''}" aria-label="Letra ${i+1}${g?': '+c:', sin conseguir'}">${g?c:i+1}</span>`}).join('');
  $('slots').innerHTML=html;$('slots2').innerHTML=html;had=st.s.slice();
 }
 function reward(i,fresh){
