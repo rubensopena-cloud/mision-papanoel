@@ -3,51 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a61b3a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2b0b14" media="(prefers-color-scheme: dark)">
 <title>Un año de brunch</title>
 <meta name="claude:search" content="Una página regalo con un sobre que se abre y una carta, seguida de un calendario de doce brunch, uno por mes. Cada mes se desvela un sitio nuevo con su barrio, dirección, enlace al mapa y un plan para después. Estilo de tarjeta de Navidad ilustrada en rojo frambuesa y amarillo mantequilla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<script>(()=>{
+ /* Muelles al estilo Apple: amortiguación + respuesta, convertidos a curvas CSS linear() */
+ const curve=(z,r)=>{
+  const w=2*Math.PI/r,wd=w*Math.sqrt(Math.max(0,1-z*z));
+  const x=t=>z<1?1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)):1-Math.exp(-w*t)*(1+w*t);
+  let T=0;for(let t=0;t<3;t+=1/480)if(Math.abs(1-x(t))>.001)T=t;T+=1/480;
+  const p=[];for(let i=0;i<=40;i++)p.push(+x(T*i/40).toFixed(4));p[40]=1;
+  return{e:'linear('+p.join(',')+')',d:+T.toFixed(3)};
+ };
+ const ok=!!(window.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0, 1)'));
+ const S={smooth:curve(1,.42),snap:curve(1,.28),bounce:curve(.72,.42),flip:curve(.82,.5),stamp:curve(.6,.36)};
+ const root=document.documentElement.style;
+ for(const k in S){S[k].ok=ok;if(ok){root.setProperty('--'+k,S[k].e);root.setProperty('--'+k+'-d',S[k].d+'s')}}
+ window.SPR=S;
+ window.EZ=k=>ok?S[k].e:'cubic-bezier(.32,.72,0,1)';
+ /* Muelle en JavaScript: parte del valor actual y hereda la velocidad (para gestos) */
+ window.springTo=({from,to,v=0,z=1,resp=.4,onUpdate,onDone})=>{
+  const k=(2*Math.PI/resp)**2,c=4*Math.PI*z/resp;let x=from,vel=v,last=null,id=0,live=true;
+  const step=t=>{if(!live)return;if(last===null)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
+   const n=Math.max(1,Math.ceil(dt*240)),h=dt/n;
+   for(let i=0;i<n;i++){const a=-k*(x-to)-c*vel;vel+=a*h;x+=vel*h}
+   if(Math.abs(x-to)<.002&&Math.abs(vel)<.02){x=to;vel=0;onUpdate(x);live=false;onDone&&onDone();return}
+   onUpdate(x);id=requestAnimationFrame(step)};
+  id=requestAnimationFrame(step);
+  return{stop(){live=false;cancelAnimationFrame(id)},get v(){return vel},get x(){return x}};
+ };
+ /* Proyección de la inercia (la misma función que usa Apple) */
+ window.project=(v,d=.998)=>v/1000*d/(1-d);
+ window.rubber=(o,dim,c=.55)=>o*dim*c/(dim+c*Math.abs(o));
+ window.velOf=(s,e)=>{const pts=s.concat([{t:e.timeStamp,y:e.clientY}]).filter(p=>e.timeStamp-p.t<=100);
+  if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1],dt=(b.t-a.t)/1000;return dt>.004?(b.y-a.y)/dt:0};
+ window.buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+ /* En iPhone, :active solo funciona si hay un oyente de toque */
+ addEventListener('touchstart',()=>{},{passive:true});
+})();
+</script>
 <style>
-:root{color-scheme:light dark;--hero:light-dark(#a61b3a,#2b0b14);--heroInk:light-dark(#fff3d6,#ffe3a6);--band:light-dark(#ffe08c,#1c0a10);--ink:light-dark(#2a0f16,#fbe9d6);--soft:light-dark(#6b3a44,#d9b8a8);--card:light-dark(#ffffff,#36141d);--jam:light-dark(#a61b3a,#ff8aa3);--lock:light-dark(#a61b3a,#4d1726);--lockInk:light-dark(#ffe8ad,#ffd98a);--line:light-dark(#efc04f,#5c2433)}
+:root{color-scheme:light dark;--m:1;--hero:light-dark(#a61b3a,#2b0b14);--heroInk:light-dark(#fff3d6,#ffe3a6);--band:light-dark(#ffe08c,#1c0a10);--ink:light-dark(#2a0f16,#fbe9d6);--soft:light-dark(#6b3a44,#d9b8a8);--card:light-dark(#ffffff,#36141d);--jam:light-dark(#a61b3a,#ff8aa3);--lock:light-dark(#a61b3a,#4d1726);--lockInk:light-dark(#ffe8ad,#ffd98a);--line:light-dark(#efc04f,#5c2433);--shadow:light-dark(rgba(42,15,22,.22),rgba(0,0,0,.5))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){:root{--m:0}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--band);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+body{background:var(--band);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}
 .band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 a{color:var(--jam)}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--jam);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(calc(14px*var(--m)))}}
 </style>
 </head>
 <body>
 
 <style>
-#top{background:var(--hero);color:var(--heroInk)}
+#top{background:var(--hero);color:var(--heroInk);overflow:hidden}
 #top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;min-height:min(86vh,760px)}
-#top h1{font-size:clamp(42px,7vw,76px)}
-#top .sub{font-size:clamp(18px,2.2vw,22px);margin:18px 0 0;max-width:30ch}
-#top .meta{margin-top:28px;font-size:15px;opacity:.85}
-.stage{display:grid;justify-items:center;align-content:center;gap:16px;min-height:340px}
+#top h1{font-size:clamp(44px,7vw,76px);letter-spacing:-.03em;line-height:1}
+#top .sub{font-size:clamp(18px,2.2vw,22px);margin:18px 0 0;max-width:30ch;letter-spacing:-.005em}
+#top .meta{margin-top:24px;font-size:15px;opacity:.85;letter-spacing:.01em}
+#top .wrap>div:first-child{position:relative;z-index:2}
+.stage{position:relative;display:grid;justify-items:center;align-items:start;gap:16px;min-height:340px;padding-top:min(39vw,175px)}
+.stage.opened{padding-top:clamp(8px,3vw,24px)}
 .env,.carta{grid-area:1/1}.hint{grid-area:2/1;margin:0}
-.env{position:relative;width:min(440px,100%);aspect-ratio:400/270;cursor:pointer;perspective:900px;transition:transform .5s,opacity .5s;border:0;padding:0;background:none}
+/* el sobre: se abre tocándolo o tirando de la carta hacia arriba */
+.env{position:relative;width:min(440px,100%);aspect-ratio:400/270;cursor:grab;border:0;padding:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .35s var(--smooth,ease)}
+@media (hover:hover){.env:hover{transform:rotate(-1.5deg) scale(1.015)}}
+.env:active{cursor:grabbing}
+.env .e{position:absolute;inset:0;perspective:900px}
 .env svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.env .flap{transform-origin:50% 0;transition:transform .7s ease-in-out;z-index:2}
-.env .front{z-index:1}
-.env.open .flap{transform:rotateX(180deg)}
+.env .back{z-index:0}
+.env .paper{position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:1;background:#fffdf8;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:7% 8%;text-align:left;will-change:transform}
+.env .paper b{display:block;font:italic 500 clamp(15px,4.4vw,20px)/1 Fraunces,Georgia,serif;color:#2a0f16;margin-bottom:9%}
+.env .paper i{display:block;height:5px;border-radius:3px;background:#efe3cf;margin-bottom:7%}
+.env .paper i:nth-child(3){width:86%}.env .paper i:nth-child(5){width:64%}
+.env .front{z-index:2;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.04))}
+.env .flap{z-index:3;transform-origin:50% 0;will-change:transform}
+.env.shut .flap{transition:transform .5s var(--smooth,ease)}
+.env.out{animation:envOut .34s ease-in forwards;pointer-events:none}
+@keyframes envOut{to{opacity:0;transform:translateY(calc(36px*var(--m))) scale(calc(1 - .04*var(--m)))}}
 .env.gone{display:none}
-.env:hover{transform:rotate(-2deg) scale(1.02)}
-.hint{text-align:center;font-size:15px;opacity:.85}
-.carta{display:none;width:min(460px,100%);background:#fffdf8;color:#2a0f16;border-radius:6px;padding:clamp(22px,4vw,36px);box-shadow:0 18px 0 -6px rgba(0,0,0,.18)}
-.carta.show{display:block;animation:up .6s ease-out}
-@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.hint{text-align:center;font-size:15px;opacity:.85;transition:opacity .2s}
+.hint.off{opacity:0}
+.carta{display:none;width:min(460px,100%);background:#fffdf8;color:#2a0f16;border-radius:8px;padding:clamp(24px,5vw,38px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -20px rgba(0,0,0,.45);transform-origin:50% 0}
+.carta.show{display:block}
+.carta.fade{animation:rise .3s ease both}
 .carta p{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:0 0 14px}
+.carta.grow p,.carta.grow .go{animation:ink .5s ease-out both}
+@keyframes ink{from{opacity:0}}
+.carta.grow p:nth-child(2){animation-delay:.08s}.carta.grow p:nth-child(3){animation-delay:.16s}.carta.grow p:nth-child(4){animation-delay:.24s}.carta.grow p:nth-child(5){animation-delay:.3s}.carta.grow .go{animation-delay:.36s}
 .carta .firma{text-align:right;margin:18px 0 0;color:#a61b3a}
-.carta .go{display:inline-block;margin-top:8px;font-family:Outfit,sans-serif;font-style:normal;font-size:16px;color:#a61b3a;font-weight:600}
-@media(max-width:760px){#top .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{min-height:300px}}
+.carta .go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:600 16px/1 system-ui,-apple-system,sans-serif;color:#a61b3a;text-decoration:none;transition:transform .12s ease-out}
+.carta .go:active{transform:scale(.96)}
+@media(max-width:760px){#top .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{min-height:300px}.stage.opened{min-height:0}}
 </style>
 <header id="top" class="band">
  <div class="wrap">
@@ -58,23 +115,26 @@ button{font:inherit}
   </div>
   <div class="stage" id="stage">
    <button class="env" id="env" type="button" aria-label="Abrir el sobre">
-    <svg class="back" viewBox="0 0 400 270" aria-hidden="true"><rect width="400" height="270" rx="10" fill="#e3ab4c"/><path d="M0 8 L200 150 L400 8" fill="none" stroke="#c98f33" stroke-width="2"/></svg>
-    <svg class="front" viewBox="0 0 400 270" aria-hidden="true">
-     <path d="M0 10 L200 158 L0 270 Z" fill="#f3c96b"/>
-     <path d="M400 10 L200 158 L400 270 Z" fill="#efc160"/>
-     <path d="M0 270 L200 140 L400 270 Z" fill="#f8d684"/>
-     <path d="M0 270 L200 140 L400 270" fill="none" stroke="#e2b04f" stroke-width="2"/>
-    </svg>
-    <svg class="flap" viewBox="0 0 400 270" aria-hidden="true">
-     <path d="M0 6 Q0 0 8 0 L392 0 Q400 0 400 6 L208 164 Q200 170 192 164 Z" fill="#f6d07a"/>
-     <path d="M0 6 L192 164 Q200 170 208 164 L400 6" fill="none" stroke="#dba646" stroke-width="2"/>
-     <circle cx="200" cy="150" r="30" fill="#8e1430"/>
-     <circle cx="200" cy="150" r="30" fill="none" stroke="#b9284a" stroke-width="5" stroke-dasharray="4 5"/>
-     <circle cx="200" cy="150" r="20" fill="#a61b3a"/>
-     <text x="200" y="158" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-style="italic" fill="#ffe3a6">C</text>
-    </svg>
+    <span class="e" id="envIn">
+     <svg class="back" viewBox="0 0 400 270" aria-hidden="true"><rect width="400" height="270" rx="10" fill="#e3ab4c"/><path d="M0 8 L200 150 L400 8" fill="none" stroke="#c98f33" stroke-width="2"/></svg>
+     <span class="paper" id="paper" aria-hidden="true"><b>Cristina:</b><i></i><i></i><i></i><i></i></span>
+     <svg class="front" viewBox="0 0 400 270" aria-hidden="true">
+      <path d="M0 10 L200 158 L0 270 Z" fill="#f3c96b"/>
+      <path d="M400 10 L200 158 L400 270 Z" fill="#efc160"/>
+      <path d="M0 270 L200 140 L400 270 Z" fill="#f8d684"/>
+      <path d="M0 270 L200 140 L400 270" fill="none" stroke="#e2b04f" stroke-width="2"/>
+     </svg>
+     <svg class="flap" id="flap" viewBox="0 0 400 270" aria-hidden="true">
+      <path d="M0 6 Q0 0 8 0 L392 0 Q400 0 400 6 L208 164 Q200 170 192 164 Z" fill="#f6d07a"/>
+      <path d="M0 6 L192 164 Q200 170 208 164 L400 6" fill="none" stroke="#dba646" stroke-width="2"/>
+      <circle cx="200" cy="150" r="30" fill="#8e1430"/>
+      <circle cx="200" cy="150" r="30" fill="none" stroke="#b9284a" stroke-width="5" stroke-dasharray="4 5"/>
+      <circle cx="200" cy="150" r="20" fill="#a61b3a"/>
+      <text x="200" y="158" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-style="italic" fill="#ffe3a6">C</text>
+     </svg>
+    </span>
    </button>
-   <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+   <p class="hint" id="hint">Toca el sobre o tira de la carta hacia arriba</p>
    <div class="carta" id="carta" aria-live="polite">
     <p>Cristina:</p>
     <p>Este año no te regalo una cosa, te regalo doce mañanas. Una al mes, tú y yo, sin despertador y sin prisa, perdiéndonos por el centro de Madrid con un café y algo rico delante.</p>
@@ -88,38 +148,44 @@ button{font:inherit}
 </header>
 
 <style>
-#calendario h2{font-size:clamp(32px,4.5vw,48px)}
-.status{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:14px 0 22px;font-size:17px}
-.status b{color:var(--jam)}
+#calendario{scroll-margin-top:0}
+#calendario h2{font-size:clamp(34px,4.5vw,48px);letter-spacing:-.025em}
+.status{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin:14px 0 22px;font-size:16px}
+.status b{color:var(--jam);font-variant-numeric:tabular-nums}
 .track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:clamp(24px,4vw,40px)}
-.track i{height:10px;border-radius:5px;background:var(--line)}
+.track i{height:10px;border-radius:5px;background:var(--line);transition:background-color .35s ease}
 .track i.on{background:var(--jam)}
 .track i.ok{background:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.m{position:relative;border-radius:14px;padding:22px 22px 20px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-height:250px;overflow:hidden}
+.m{position:relative;border-radius:22px;padding:24px 22px 20px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-height:250px;overflow:hidden;box-shadow:0 1px 2px rgba(42,15,22,.06),0 14px 30px -20px var(--shadow)}
 .m .mes{font-family:Fraunces,Georgia,serif;font-size:15px;font-style:italic;color:var(--jam)}
-.m h3{font-size:26px}
+.m h3{font-size:27px;letter-spacing:-.02em;padding-right:4px}
 .m .z{font-size:15px;color:var(--soft);margin:-2px 0 4px}
 .m p{margin:0}
 .m .plan{font-size:15px}
 .m .note{font-size:14px;color:var(--soft)}
 .m .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.m .foot a{font-weight:600;text-decoration:none;padding:10px 0}
-.m .foot a:hover{text-decoration:underline}
-.m .foot button{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--jam);background:none;color:var(--jam);font-weight:600;cursor:pointer}
-.m.now{outline:3px solid var(--jam);outline-offset:-3px}
-.m .tag{position:absolute;top:16px;right:16px;background:var(--jam);color:var(--card);font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px}
+.m .foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;transition:transform .12s ease-out}
+.m .foot a:active{transform:scale(.96)}
+.m .foot button{margin-left:auto;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--jam);background:none;color:var(--jam);font-weight:600;cursor:pointer;transition:transform .12s ease-out,background-color .2s,color .2s}
+.m .foot button:active{transform:scale(.95)}
+.m.now{box-shadow:inset 0 0 0 3px var(--jam),0 14px 30px -20px var(--shadow)}
+.m .tag{position:absolute;top:18px;right:18px;background:var(--jam);color:var(--card);font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;letter-spacing:.01em}
 .m.done .foot button{background:var(--jam);color:var(--card)}
-.stamp{position:absolute;right:14px;top:56px;width:96px;height:96px;border:3px solid var(--jam);border-radius:50%;display:grid;place-items:center;color:var(--jam);font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;transform:rotate(-14deg);opacity:.85;pointer-events:none}
-.m.lk{background:var(--lock);color:var(--lockInk);align-items:center;justify-content:center;text-align:center}
-.m.lk .mes{color:var(--lockInk);font-size:34px;font-style:normal;font-weight:600;text-transform:capitalize}
-.m.lk svg{width:54px;height:54px}
+.stamp{position:absolute;right:14px;top:58px;width:96px;height:96px;border:3px solid var(--jam);border-radius:50%;display:grid;place-items:center;color:var(--jam);font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;transform:rotate(-14deg);opacity:.85;pointer-events:none}
+.stamp.in{animation:stampIn var(--stamp-d,.5s) var(--stamp,cubic-bezier(.34,1.5,.64,1)) both}
+@keyframes stampIn{from{opacity:0;transform:rotate(calc(-14deg - 16deg*var(--m))) scale(calc(1 + .7*var(--m)))}}
+.stamp.away{animation:stampOut .18s ease-in forwards}
+@keyframes stampOut{to{opacity:0;transform:rotate(-14deg) scale(calc(1 - .1*var(--m)))}}
+.m.lk{background:var(--lock);color:var(--lockInk);align-items:center;justify-content:center;text-align:center;cursor:default}
+.m.lk .mes{color:var(--lockInk);font-size:34px;font-style:normal;font-weight:600;text-transform:capitalize;letter-spacing:-.02em}
+.m.lk svg{width:54px;height:54px;transform-origin:50% 30%}
 .m.lk p{font-size:15px;opacity:.9}
 </style>
 <main id="calendario" class="band">
  <div class="wrap">
   <h2>Nuestro calendario de 2027</h2>
-  <div class="status" id="status"></div>
+  <div class="status" id="status" aria-live="polite"></div>
   <div class="track" id="track" aria-hidden="true"></div>
   <div class="grid" id="grid"></div>
  </div>
@@ -128,9 +194,10 @@ button{font:inherit}
 <style>
 footer{background:var(--hero);color:var(--heroInk)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:baseline}
-footer h2{font-size:clamp(28px,4vw,40px)}
+footer h2{font-size:clamp(30px,4vw,40px);letter-spacing:-.025em}
 footer p{margin:0;font-size:15px;opacity:.85;max-width:52ch}
-#prev{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#2a0f16;color:#ffe3a6;text-align:center;font-size:14px;padding:8px 16px}
+#prev{display:none;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;border-radius:16px;background:rgba(42,15,22,.78);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:#ffe3a6;text-align:center;font-size:14px;padding:10px 16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+@media (prefers-reduced-transparency:reduce){#prev{background:#2a0f16;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 <footer class="band">
  <div class="wrap">
@@ -254,6 +321,7 @@ const D=[
 ];
 const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const KEY='brunch2027-hechos',KO='brunch2027-sobre';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let hechos=get(KEY)||[];
@@ -264,29 +332,30 @@ const isOpen=i=>preview||t0>=unlock(i);
 const maps=d=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.n+', '+d.a+', Madrid')+'&query_place_id='+d.p;
 const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="9" y="21" width="30" height="22" rx="5" fill="currentColor"/><circle cx="24" cy="31" r="3.2" fill="var(--lock)"/><rect x="22.6" y="32" width="2.8" height="6" rx="1.4" fill="var(--lock)"/></svg>';
 
-function render(){
- const grid=document.getElementById('grid');
- grid.innerHTML=D.map((d,i)=>{
-  if(!isOpen(i)){
-   const when=i===0?'el día de Navidad':'el 1 de '+M[i];
-   return `<article class="m lk" aria-label="${M[i]}, sitio sorpresa">${lock}<div class="mes">${M[i]}</div><p>Sitio sorpresa. Se desvela ${when}.</p></article>`;
-  }
-  const now=t0.getFullYear()===2027&&t0.getMonth()===i;
-  const done=hechos.includes(i);
-  return `<article class="m${now?' now':''}${done?' done':''}">
-   ${now?'<span class="tag">Este mes</span>':''}
-   ${done?'<div class="stamp">¡Hecho!</div>':''}
-   <div class="mes">${M[i][0].toUpperCase()+M[i].slice(1)}</div>
-   <h3>${d.n}</h3>
-   <div class="z">${d.z} · ${d.a}</div>
-   <p>${d.why}</p>
-   <p class="plan">${d.plan}</p>
-   <p class="note">${d.note}</p>
-   <div class="foot"><a href="${maps(d)}" target="_blank" rel="noopener">Cómo llegar →</a><button type="button" data-i="${i}" aria-pressed="${done}">${done?'Hecho':'Marcar como hecho'}</button></div>
-  </article>`;
- }).join('');
+function card(d,i){
+ if(!isOpen(i)){
+  const when=i===0?'el día de Navidad':'el 1 de '+M[i];
+  return `<article class="m lk" data-l="${i}" aria-label="${M[i]}, sitio sorpresa">${lock}<div class="mes">${M[i]}</div><p>Sitio sorpresa. Se desvela ${when}.</p></article>`;
+ }
+ const now=t0.getFullYear()===2027&&t0.getMonth()===i;
+ const done=hechos.includes(i);
+ return `<article class="m${now?' now':''}${done?' done':''}" id="m${i}">
+  ${now?'<span class="tag">Este mes</span>':''}
+  ${done?'<div class="stamp">¡Hecho!</div>':''}
+  <div class="mes">${M[i][0].toUpperCase()+M[i].slice(1)}</div>
+  <h3>${d.n}</h3>
+  <div class="z">${d.z} · ${d.a}</div>
+  <p>${d.why}</p>
+  <p class="plan">${d.plan}</p>
+  <p class="note">${d.note}</p>
+  <div class="foot"><a href="${maps(d)}" target="_blank" rel="noopener">Cómo llegar →</a><button type="button" data-i="${i}" aria-pressed="${done}">${done?'Hecho':'Marcar como hecho'}</button></div>
+ </article>`;
+}
+function meta(){
  const opened=D.map((d,i)=>isOpen(i)),n=opened.filter(Boolean).length;
- document.getElementById('track').innerHTML=D.map((d,i)=>`<i class="${hechos.includes(i)?'ok':opened[i]?'on':''}"></i>`).join('');
+ const tr=document.getElementById('track');
+ if(tr.children.length!==12)tr.innerHTML=D.map(()=>'<i></i>').join('');
+ D.forEach((d,i)=>{tr.children[i].className=hechos.includes(i)?'ok':opened[i]?'on':''});
  const nx=opened.indexOf(false);
  let s=`<span>Desvelados: <b>${n} de 12</b></span><span>Hechos: <b>${hechos.length}</b></span>`;
  if(nx>-1){
@@ -296,23 +365,76 @@ function render(){
  }else s+='<span>¡Ya están todos desvelados!</span>';
  document.getElementById('status').innerHTML=s;
 }
+document.getElementById('grid').innerHTML=D.map(card).join('');
+meta();
 
+/* marcar como hecho: el sello cae sobre la tarjeta, sin recargar el resto */
 document.getElementById('grid').addEventListener('click',e=>{
+ const lk=e.target.closest('.m.lk');
+ if(lk&&!RM.matches){const svg=lk.querySelector('svg');try{svg.animate([{transform:'rotate(0)'},{transform:'rotate(-10deg)'},{transform:'rotate(8deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:480,easing:'linear'})}catch(x){}return}
  const b=e.target.closest('button[data-i]');if(!b)return;
- const i=+b.dataset.i;
- hechos=hechos.includes(i)?hechos.filter(x=>x!==i):[...hechos,i];
- put(KEY,hechos);render();
+ const i=+b.dataset.i,m=document.getElementById('m'+i);
+ const on=!hechos.includes(i);
+ hechos=on?[...hechos,i]:hechos.filter(x=>x!==i);put(KEY,hechos);
+ m.classList.toggle('done',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Hecho':'Marcar como hecho';
+ const old=m.querySelector('.stamp');
+ if(on){if(old)old.remove();const s=document.createElement('div');s.className='stamp in';s.textContent='¡Hecho!';m.insertBefore(s,m.querySelector('.mes'));setTimeout(()=>buzz(14),RM.matches?0:110)}
+ else if(old){if(RM.matches)old.remove();else{old.classList.remove('in');old.classList.add('away');setTimeout(()=>old.remove(),190)}}
+ meta();
 });
 
-const env=document.getElementById('env'),carta=document.getElementById('carta'),hint=document.getElementById('hint');
-function abrir(fast){
- env.classList.add('open');
- setTimeout(()=>{env.classList.add('gone');hint.style.display='none';carta.classList.add('show');put(KO,1)},fast?0:750);
+/* ---------- el sobre ---------- */
+const env=document.getElementById('env'),envIn=document.getElementById('envIn'),flap=document.getElementById('flap'),paper=document.getElementById('paper'),carta=document.getElementById('carta'),hint=document.getElementById('hint');
+let q=0,anim=null,drag=null,done=false,touched=false;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const H=()=>env.getBoundingClientRect().height||200;
+const DIST=()=>H()*.9;
+/* un solo valor q (0 = cerrado, 1 = carta fuera) mueve la solapa y la carta a la vez */
+function paint(){
+ const a=180*clamp(q/.35,0,1);
+ flap.style.transform=`rotateX(${a}deg)`;flap.style.zIndex=a>90?0:3;
+ const r=clamp((q-.25)/.75,0,1.25)*H()*.62;
+ paper.style.transform=`translate3d(0,${-r}px,0)`;
+ envIn.style.transform=q<0?`translate3d(0,${-q*H()*.35}px,0)`:'';
+ hint.classList.toggle('off',q>.05);
 }
-env.addEventListener('click',()=>abrir(false));
-if(get(KO))abrir(true);
+function finish(){
+ if(done)return;done=true;put(KO,1);buzz(12);
+ const pr=paper.getBoundingClientRect(),stage=document.getElementById('stage'),sr=stage.getBoundingClientRect(),er=env.getBoundingClientRect();
+ if(!RM.matches)Object.assign(env.style,{position:'absolute',left:er.left-sr.left+'px',top:er.top-sr.top+'px',width:er.width+'px'});
+ hint.style.display='none';stage.classList.add('opened');carta.classList.add('show');
+ if(RM.matches){env.classList.add('gone');carta.classList.add('fade');return}
+ /* la carta de verdad nace exactamente donde está el papel y se despliega hasta su tamaño */
+ const cr=carta.getBoundingClientRect(),k=pr.width/cr.width,dx=pr.left+pr.width/2-(cr.left+cr.width/2),dy=pr.top-cr.top;
+ paper.style.visibility='hidden';carta.classList.add('grow');env.classList.add('out');
+ try{carta.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`,borderRadius:'4px'},{transform:'none',borderRadius:'8px'}],{duration:SPR.smooth.d*1250,easing:EZ('smooth')})}catch(x){}
+ setTimeout(()=>{env.classList.add('gone')},340);
+}
+function openTo(v=0){
+ if(done)return;if(anim)anim.stop();
+ if(RM.matches){finish();return}
+ anim=springTo({from:q,to:1,v,z:1,resp:.55,onUpdate:x=>{q=x;paint();if(q>.985&&!done){anim&&anim.stop();finish()}},onDone:finish});
+}
+function closeTo(v=0){if(anim)anim.stop();if(RM.matches){q=0;paint();anim=null;return}anim=springTo({from:q,to:0,v,z:1,resp:.4,onUpdate:x=>{q=x;paint()},onDone:()=>{anim=null}})}
+env.addEventListener('pointerdown',e=>{if(done||e.button>0)return;touched=true;env.setPointerCapture(e.pointerId);if(anim){anim.stop();anim=null}
+ drag={y0:e.clientY,q0:q,moved:false,s:[{t:e.timeStamp,y:e.clientY}]}});
+env.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y0;
+ if(!drag.moved&&Math.abs(dy)<8)return;drag.moved=true;
+ const D0=DIST(),raw=drag.q0-dy/D0;
+ /* resistencia progresiva en los extremos, nunca un tope seco */
+ q=raw>1?1+rubber((raw-1)*D0,D0)/D0:raw<0?-rubber(-raw*D0,D0)/D0:raw;paint();
+ drag.s.push({t:e.timeStamp,y:e.clientY});if(drag.s.length>8)drag.s.shift()});
+const end=e=>{if(!drag)return;const d=drag;drag=null;
+ if(!d.moved){openTo(0);return}
+ const vy=velOf(d.s,e),D0=DIST(),v=-vy/D0,proj=q-project(vy)/D0;
+ proj>.5?openTo(v):closeTo(v)};
+env.addEventListener('pointerup',end);env.addEventListener('pointercancel',end);
+env.addEventListener('click',e=>{if(e.detail===0)openTo(0)});
+if(get(KO)){done=true;env.classList.add('gone');hint.style.display='none';document.getElementById('stage').classList.add('opened');carta.classList.add('show')}
+else{paint();
+ /* una única pista: la carta asoma un poco, en la dirección del gesto */
+ if(!RM.matches)setTimeout(()=>{if(touched||done)return;anim=springTo({from:q,to:.42,z:1,resp:.5,onUpdate:x=>{q=x;paint()},onDone:()=>{if(touched||done)return;anim=springTo({from:q,to:0,z:1,resp:.5,onUpdate:x=>{q=x;paint()},onDone:()=>{anim=null}})}})},1400)}
 if(preview)document.getElementById('prev').style.display='block';
-render();
 }
 </script>
 </body>
