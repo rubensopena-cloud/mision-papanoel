@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer}
 .win{text-align:center}
 .big{width:120px;height:136px;margin:4px auto 10px;border-radius:18px;background:var(--jam);color:#ffe3a6;display:grid;place-items:center;font:600 84px/1 Fraunces,Georgia,serif}
 .win h3{font-size:26px;margin-bottom:6px}
-.riddle{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(19px,3.4vw,22px);line-height:1.5;white-space:pre-line;margin:6px 0 14px;text-align:left}
+.riddle{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(17px,3.4vw,22px);line-height:1.5;white-space:pre-line;margin:6px 0 14px;text-align:left}
 .hint{margin:10px 0 0;font-weight:600;color:var(--jam);text-align:left}
 .scan{margin:16px 0 0;font-size:15px;color:var(--soft);text-align:left}
 /* caja fuerte */
@@ -103,7 +103,9 @@ button{font:inherit;cursor:pointer}
 .safe .msg{color:#ffb3c2}
 .opened{background:var(--jam);color:#ffe3a6;border-radius:22px;padding:clamp(22px,5vw,36px);text-align:center}
 .opened h3{font-size:clamp(44px,10vw,64px);margin-bottom:12px}
-.opened .riddle{color:#fff3d6;text-align:center}
+.opened .riddle{color:#fff3d6;text-align:left;font-size:clamp(17px,3.2vw,21px)}
+.riddle .ln{display:block;padding-left:1.1em;text-indent:-1.1em}
+.riddle .gap{display:block;height:.55em}
 .opened .hint{color:#ffe3a6;text-align:center}
 .opened .btn{background:#ffe3a6;color:#a61b3a}
 .conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
@@ -121,6 +123,7 @@ footer button{background:none;border:0;color:var(--soft);text-decoration:underli
 <script>
 {
 const SAVE='mision-papanoel';
+const lines=r=>r.split('\n').map(l=>l?`<span class="ln">${l}</span>`:'<span class="gap"></span>').join('');
 const load=()=>{try{return JSON.parse(localStorage.getItem(SAVE))||{s:[],open:false}}catch(e){return{s:[],open:false}}};
 const store=()=>{try{localStorage.setItem(SAVE,JSON.stringify(st))}catch(e){}};
 let st=load(),stop=null;
@@ -143,14 +146,14 @@ const S=[
  {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra que sabes de Navidad.',game:'quiz',letter:'R',
   riddle:'Tengo hojas y no soy planta,\ncuento historias y no tengo garganta.\nUnos somos gordos y otros delgados,\nde aventuras, de amor o de crímenes enredados.\nVivimos de pie, en fila, en un estante:\nbusca entre nosotros, que la misión sigue adelante.',hint:'En la librería, entre los libros.'},
  {place:'La librería',story:'Entre tantos libros, Papá Noel ha desordenado una palabra: la de por dónde entra en todas las casas. Toca las letras en orden para formarla.',game:'anagrama',letter:'E',
-  riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nBusca detrás de mí o cerca de mi mando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
+  riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nSi ya sabes quién soy, no te quedes mirando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
  {place:'La televisión',story:'Tranquila, ahora sigue la película. Pero antes, encuentra las seis parejas navideñas.',game:'memoria',letter:'N',
   riddle:'Mañana y noche me llenas de pasta\ny froto tus dientes hasta que dices «basta».\nTengo el pelo tieso y nunca me peino,\ny paso el día de pie junto a mi compañero.\nSi quieres la cuarta prueba, no te lo pienses más:\nmira debajo de donde descansamos y la encontrarás.',hint:'Debajo del posacepillos de dientes.'},
  {place:'Los cepillos de dientes',story:'Papá Noel quiere verte sonreír. Para la aguja justo en la zona dorada tres veces y tendrás una sonrisa de anuncio.',game:'cafe',letter:'O',
   riddle:'Rubén se los pone cada día y no se ven,\ncasi todos son negros, y alguno amarillo o rojo también.\nLos de colores, ya lo sé, te parecen un horror,\npero él jura que le dan suerte y buen humor.\nBusca dónde descansan cuando no los lleva puestos:\nla última prueba duerme entre todos estos.',hint:'En la cómoda, en el cajón de los calzoncillos de Rubén.'},
  {place:'El cajón de Rubén',story:'Sí, has tenido que rebuscar entre los calzoncillos de Rubén. Papá Noel lo siente mucho. Última prueba: ha dejado un mensaje cifrado en el que cada letra está una posición más adelante en el abecedario. Descífralo.',game:'cifrado',letter:'S',riddle:'',hint:''}
 ];
-const FINAL={riddle:'Tengo brazos y no doy abrazos,\nen mí veis pelis y echáis la siesta a ratos.\nEstoy en el salón, justo enfrente de la tele,\ny si te tumbas en mí, ya nadie te mueve.\nLevanta mis cojines uno a uno, sin prisa:\ndebajo de uno está tu regalo… y tu sonrisa.',hint:'Debajo de un cojín del sofá.'};
+const FINAL={riddle:'Tengo brazos, pero no sé dar abrazos;\ntengo patas, y nunca he dado dos pasos.\nTengo respaldo, pero no tengo espalda,\ny en invierno me echáis por encima la manta.\n\nMe trago monedas, mandos y migas de pan,\ny lo que se me cuela ya no lo veis nunca más.\n\nConmigo empiezan muchas pelis de domingo,\ny Rubén nunca ve el final: se queda frito.\n\nYa has revuelto libros, la tele, los cepillos y un cajón;\nahora toca rebuscar en mí: aquí se acaba la misión.\nMete la mano bajo mis cojines, sin prisa:\ndebajo de uno hay un regalo… y una sonrisa.',hint:'Debajo de un cojín del sofá.'};
 const WORD='RENOS';
 
 /* ---------- juegos ---------- */
@@ -235,7 +238,7 @@ function safe(el){
  $('try').onclick=()=>{if(v.map(i=>AL[i]).join('')===WORD){st.open=true;store();opened(el,true)}else{$('m').textContent='Código incorrecto. Revisa tus letras.';shake($('sf'))}};
 }
 function opened(el,party){
- el.innerHTML=`<div class="opened pop"><h3>¡Caja abierta!</h3><p style="margin:0 0 6px">Lo has conseguido. Dentro de la caja fuerte solo hay una última adivinanza:</p><p class="riddle">${FINAL.riddle}</p><button type="button" class="btn" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${FINAL.hint}</p></div>`;
+ el.innerHTML=`<div class="opened pop"><h3>¡Caja abierta!</h3><p style="margin:0 0 6px">Lo has conseguido. Dentro de la caja fuerte solo hay una última adivinanza:</p><p class="riddle">${lines(FINAL.riddle)}</p><button type="button" class="btn" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${FINAL.hint}</p></div>`;
  $('h').onclick=()=>{$('hh').hidden=false};
  if(party&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const c=document.createElement('div');c.className='conf';const col=['#a61b3a','#ffe3a6','#ff8a1f','#3f7d2c','#ffffff'];
@@ -248,7 +251,7 @@ function opened(el,party){
 function slots(){$('slots').innerHTML=WORD.split('').map((c,i)=>`<span class="${st.s.includes(i)?'got':''}" aria-label="Letra ${i+1}${st.s.includes(i)?': '+c:', sin conseguir'}">${st.s.includes(i)?c:i+1}</span>`).join('')}
 function reward(i){
  const s=S[i];
- return `<div class="box win pop"><div class="big">${s.letter}</div><h3>Letra ${i+1} de 5 conseguida</h3>${i<4?`<p class="riddle">${s.riddle}</p><button type="button" class="btn ghost" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${s.hint}</p><p class="scan">Cuando encuentres el siguiente código, escanéalo con la cámara del móvil.</p>`:'<p style="margin:6px 0 0">Ya tienes las cinco. Ahora, la caja fuerte.</p>'}</div>${i===4?'<div class="box" style="padding:0;background:none" id="safe"></div>':''}`;
+ return `<div class="box win pop"><div class="big">${s.letter}</div><h3>Letra ${i+1} de 5 conseguida</h3>${i<4?`<p class="riddle">${lines(s.riddle)}</p><button type="button" class="btn ghost" id="h">¿Atascada? Ver pista</button><p class="hint" id="hh" hidden>${s.hint}</p><p class="scan">Cuando encuentres el siguiente código, escanéalo con la cámara del móvil.</p>`:'<p style="margin:6px 0 0">Ya tienes las cinco. Ahora, la caja fuerte.</p>'}</div>${i===4?'<div class="box" style="padding:0;background:none" id="safe"></div>':''}`;
 }
 function station(i){
  const s=S[i],app=$('app');
