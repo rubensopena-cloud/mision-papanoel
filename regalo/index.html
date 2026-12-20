@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un año de brunch</title>
+<meta name="claude:search" content="Una página regalo con un sobre que se abre y una carta, seguida de un calendario de doce brunch, uno por mes. Cada mes se desvela un sitio nuevo con su barrio, dirección, enlace al mapa y un plan para después. Estilo de tarjeta de Navidad ilustrada en rojo frambuesa y amarillo mantequilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hero:light-dark(#a61b3a,#2b0b14);--heroInk:light-dark(#fff3d6,#ffe3a6);--band:light-dark(#ffe08c,#1c0a10);--ink:light-dark(#2a0f16,#fbe9d6);--soft:light-dark(#6b3a44,#d9b8a8);--card:light-dark(#ffffff,#36141d);--jam:light-dark(#a61b3a,#ff8aa3);--lock:light-dark(#a61b3a,#4d1726);--lockInk:light-dark(#ffe8ad,#ffd98a);--line:light-dark(#efc04f,#5c2433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--band);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--jam)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--hero);color:var(--heroInk)}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;min-height:min(86vh,760px)}
+#top h1{font-size:clamp(42px,7vw,76px)}
+#top .sub{font-size:clamp(18px,2.2vw,22px);margin:18px 0 0;max-width:30ch}
+#top .meta{margin-top:28px;font-size:15px;opacity:.85}
+.stage{display:grid;justify-items:center;align-content:center;gap:16px;min-height:340px}
+.env,.carta{grid-area:1/1}.hint{grid-area:2/1;margin:0}
+.env{position:relative;width:min(440px,100%);aspect-ratio:400/270;cursor:pointer;perspective:900px;transition:transform .5s,opacity .5s;border:0;padding:0;background:none}
+.env svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.env .flap{transform-origin:50% 0;transition:transform .7s ease-in-out;z-index:2}
+.env .front{z-index:1}
+.env.open .flap{transform:rotateX(180deg)}
+.env.gone{display:none}
+.env:hover{transform:rotate(-2deg) scale(1.02)}
+.hint{text-align:center;font-size:15px;opacity:.85}
+.carta{display:none;width:min(460px,100%);background:#fffdf8;color:#2a0f16;border-radius:6px;padding:clamp(22px,4vw,36px);box-shadow:0 18px 0 -6px rgba(0,0,0,.18)}
+.carta.show{display:block;animation:up .6s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.carta p{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(18px,2.2vw,21px);line-height:1.45;margin:0 0 14px}
+.carta .firma{text-align:right;margin:18px 0 0;color:#a61b3a}
+.carta .go{display:inline-block;margin-top:8px;font-family:Outfit,sans-serif;font-style:normal;font-size:16px;color:#a61b3a;font-weight:600}
+@media(max-width:760px){#top .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.stage{min-height:300px}}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <div>
+   <h1>Un año de brunch</h1>
+   <p class="sub">Doce mañanas, doce sitios bonitos de Madrid. Uno al mes, para ti y para mí.</p>
+   <p class="meta">Enero a diciembre de 2027</p>
+  </div>
+  <div class="stage" id="stage">
+   <button class="env" id="env" type="button" aria-label="Abrir el sobre">
+    <svg class="back" viewBox="0 0 400 270" aria-hidden="true"><rect width="400" height="270" rx="10" fill="#e3ab4c"/><path d="M0 8 L200 150 L400 8" fill="none" stroke="#c98f33" stroke-width="2"/></svg>
+    <svg class="front" viewBox="0 0 400 270" aria-hidden="true">
+     <path d="M0 10 L200 158 L0 270 Z" fill="#f3c96b"/>
+     <path d="M400 10 L200 158 L400 270 Z" fill="#efc160"/>
+     <path d="M0 270 L200 140 L400 270 Z" fill="#f8d684"/>
+     <path d="M0 270 L200 140 L400 270" fill="none" stroke="#e2b04f" stroke-width="2"/>
+    </svg>
+    <svg class="flap" viewBox="0 0 400 270" aria-hidden="true">
+     <path d="M0 6 Q0 0 8 0 L392 0 Q400 0 400 6 L208 164 Q200 170 192 164 Z" fill="#f6d07a"/>
+     <path d="M0 6 L192 164 Q200 170 208 164 L400 6" fill="none" stroke="#dba646" stroke-width="2"/>
+     <circle cx="200" cy="150" r="30" fill="#8e1430"/>
+     <circle cx="200" cy="150" r="30" fill="none" stroke="#b9284a" stroke-width="5" stroke-dasharray="4 5"/>
+     <circle cx="200" cy="150" r="20" fill="#a61b3a"/>
+     <text x="200" y="158" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="24" font-style="italic" fill="#ffe3a6">C</text>
+    </svg>
+   </button>
+   <p class="hint" id="hint">Toca el sobre para abrirlo</p>
+   <div class="carta" id="carta" aria-live="polite">
+    <p>Cristina:</p>
+    <p>Este año no te regalo una cosa, te regalo doce mañanas. Una al mes, tú y yo, sin despertador y sin prisa, perdiéndonos por el centro de Madrid con un café y algo rico delante.</p>
+    <p>Cada mes se desvela un sitio nuevo. El de enero ya puedes verlo; los demás, no hagas trampas.</p>
+    <p>Feliz Navidad.</p>
+    <p class="firma">Rubén</p>
+    <a class="go" href="#calendario">Ver nuestro calendario ↓</a>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+#calendario h2{font-size:clamp(32px,4.5vw,48px)}
+.status{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin:14px 0 22px;font-size:17px}
+.status b{color:var(--jam)}
+.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:clamp(24px,4vw,40px)}
+.track i{height:10px;border-radius:5px;background:var(--line)}
+.track i.on{background:var(--jam)}
+.track i.ok{background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.m{position:relative;border-radius:14px;padding:22px 22px 20px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-height:250px;overflow:hidden}
+.m .mes{font-family:Fraunces,Georgia,serif;font-size:15px;font-style:italic;color:var(--jam)}
+.m h3{font-size:26px}
+.m .z{font-size:15px;color:var(--soft);margin:-2px 0 4px}
+.m p{margin:0}
+.m .plan{font-size:15px}
+.m .note{font-size:14px;color:var(--soft)}
+.m .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.m .foot a{font-weight:600;text-decoration:none;padding:10px 0}
+.m .foot a:hover{text-decoration:underline}
+.m .foot button{margin-left:auto;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--jam);background:none;color:var(--jam);font-weight:600;cursor:pointer}
+.m.now{outline:3px solid var(--jam);outline-offset:-3px}
+.m .tag{position:absolute;top:16px;right:16px;background:var(--jam);color:var(--card);font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px}
+.m.done .foot button{background:var(--jam);color:var(--card)}
+.stamp{position:absolute;right:14px;top:56px;width:96px;height:96px;border:3px solid var(--jam);border-radius:50%;display:grid;place-items:center;color:var(--jam);font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;transform:rotate(-14deg);opacity:.85;pointer-events:none}
+.m.lk{background:var(--lock);color:var(--lockInk);align-items:center;justify-content:center;text-align:center}
+.m.lk .mes{color:var(--lockInk);font-size:34px;font-style:normal;font-weight:600;text-transform:capitalize}
+.m.lk svg{width:54px;height:54px}
+.m.lk p{font-size:15px;opacity:.9}
+</style>
+<main id="calendario" class="band">
+ <div class="wrap">
+  <h2>Nuestro calendario de 2027</h2>
+  <div class="status" id="status"></div>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<style>
+footer{background:var(--hero);color:var(--heroInk)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:baseline}
+footer h2{font-size:clamp(28px,4vw,40px)}
+footer p{margin:0;font-size:15px;opacity:.85;max-width:52ch}
+#prev{display:none;position:fixed;left:0;right:0;bottom:0;z-index:5;background:#2a0f16;color:#ffe3a6;text-align:center;font-size:14px;padding:8px 16px}
+</style>
+<footer class="band">
+ <div class="wrap">
+  <h2>Feliz Navidad, Cristina</h2>
+  <p>Los horarios son orientativos: confirmadlos antes de ir, sobre todo en festivos y en agosto.</p>
+ </div>
+</footer>
+<div id="prev">Vista previa: estás viendo los 12 sitios. Comparte el enlace sin «#vista-previa» al final.</div>
+
+<script>
+{
+const D=[
+ {
+  "n": "Invernadero del Hotel Urso",
+  "z": "Alonso Martínez",
+  "a": "C. de Mejía Lequerica, 8",
+  "why": "Un brunch bajo el techo de cristal de un invernadero, con arpa en directo. Para empezar el año a lo grande.",
+  "plan": "Después: paseo por las Salesas y vermú por el Mercado de Barceló.",
+  "note": "Sábados, domingos y festivos de 12:00 a 14:00. Hay que reservar: 914 444 458.",
+  "p": "ChIJRc81aQApQg0RWD1m17ITvao"
+ },
+ {
+  "n": "Bucólico Café",
+  "z": "Chueca",
+  "a": "C. de Barbieri, 4",
+  "why": "Madera antigua, paredes desgastadas y velas. El sitio más acogedor de la lista, perfecto para febrero.",
+  "plan": "Después: vuelta por Chueca y las tiendas de las Salesas.",
+  "note": "Suele haber cola: mejor ir pronto (abre a las 8:00).",
+  "p": "ChIJISTRIt8pQg0RB6KnOzFMo1g"
+ },
+ {
+  "n": "Le Praliné Ópera",
+  "z": "Ópera",
+  "a": "C. de Vergara, 14",
+  "why": "Pequeño, con rincones muy cuidados y platos que dan pena tocar.",
+  "plan": "Después: Palacio Real y jardines de Sabatini.",
+  "note": "Pide mesa junto a la ventana.",
+  "p": "ChIJuemE4v8pQg0RVNswf8QoZlQ"
+ },
+ {
+  "n": "Frutas Prohibidas",
+  "z": "Conde Duque",
+  "a": "C. del Conde Duque, 26",
+  "why": "Plantas, madera y mucha luz natural. Todo es vegano, también unos huevos benedict que nadie se cree.",
+  "plan": "Después: plaza de las Comendadoras y el Cuartel de Conde Duque.",
+  "note": "No reservan: al llegar te apuntas en su lista de espera. Abre de miércoles a domingo.",
+  "p": "ChIJC5_rsjwpQg0Rr2NnbO_JogQ"
+ },
+ {
+  "n": "The Garden Brunch Café",
+  "z": "Barrio de Salamanca",
+  "a": "C. de Hermosilla, 91",
+  "why": "Un local muy cuidado, con lattes que llegan con dibujo. Muy de primavera.",
+  "plan": "Después: paseo por el barrio de Salamanca hasta el Retiro.",
+  "note": "A primera hora hay menos espera.",
+  "p": "ChIJpwbOilYpQg0RLIJHthcOIU0"
+ },
+ {
+  "n": "BYOKO",
+  "z": "Malasaña",
+  "a": "Corredera Baja de San Pablo, 12",
+  "why": "Tranquilo, bonito y ligero, para cuando empieza el calor. Muchas opciones sin gluten.",
+  "plan": "Después: plaza del Dos de Mayo y las calles de Malasaña.",
+  "note": "Abre todos los días desde las 8:30.",
+  "p": "ChIJzeM7MlQpQg0Rbkjz19LB904"
+ },
+ {
+  "n": "Brunchit Las Letras",
+  "z": "Barrio de las Letras",
+  "a": "Pl. de Matute, 5",
+  "why": "Un interior inspirado en Bali, con plantas y luz natural, en una de las plazas más bonitas del barrio.",
+  "plan": "Después: el Prado, a diez minutos andando, para huir del calor.",
+  "note": "Abre todos los días de 8:30 a 16:00.",
+  "p": "ChIJI8PjWHQpQg0R6AXiQyXxzoM"
+ },
+ {
+  "n": "Café Lula",
+  "z": "Lavapiés",
+  "a": "C. de Lavapiés, 11",
+  "why": "Ladrillo cálido, tazas preciosas y un ambiente sin prisas. Agosto en Madrid tiene su encanto.",
+  "plan": "Después: los puestos de flores de Tirso de Molina.",
+  "note": "Comprobad antes si cierran por vacaciones.",
+  "p": "ChIJsfPATAAnQg0RktnmHJVuOW0"
+ },
+ {
+  "n": "Punto Kafé",
+  "z": "Plaza de España",
+  "a": "C. de Ventura Rodríguez, 3",
+  "why": "Café de especialidad muy bien hecho en un local de decoración muy cuidada.",
+  "plan": "Después: Templo de Debod y Parque del Oeste.",
+  "note": "Los martes cierra.",
+  "p": "ChIJrw0xfq4pQg0RbBCtiwt0HqQ"
+ },
+ {
+  "n": "Caradura",
+  "z": "Chamberí",
+  "a": "C. de Hartzenbusch, 9",
+  "why": "Un bistró luminoso de barrio que los domingos se convierte en brunch.",
+  "plan": "Después: plaza de Olavide y el mercado de Chamberí.",
+  "note": "Brunch los domingos desde las 11:30. Mejor reservar.",
+  "p": "ChIJrQnj5BUpQg0RJIdb_y0jsu4"
+ },
+ {
+  "n": "Pan y Pepinillos",
+  "z": "Malasaña",
+  "a": "C. de El Escorial, 2",
+  "why": "Diminuto y cálido, como una casa de pueblo. Pedid los bollos de cardamomo o de canela.",
+  "plan": "Después: Mercado de San Ildefonso y las calles de Triball.",
+  "note": "Caben muy pocas mesas: id temprano.",
+  "p": "ChIJkUyQMx8pQg0RpEW71grm4_o"
+ },
+ {
+  "n": "Brunch Colors Ópera",
+  "z": "Sol",
+  "a": "Pl. de Herradores, 10",
+  "why": "Un brunch tranquilo y bonito a dos pasos de la Plaza Mayor, para cerrar el año.",
+  "plan": "Después: el mercadillo navideño de la Plaza Mayor.",
+  "note": "Cierra pronto (sobre las 14:00) y los lunes no abre.",
+  "p": "ChIJw3XYo9kpQg0RvwlXxH5IccY"
+ }
+];
+const M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const KEY='brunch2027-hechos',KO='brunch2027-sobre';
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let hechos=get(KEY)||[];
+const preview=location.hash==='#vista-previa';
+const t0=new Date();t0.setHours(0,0,0,0);
+const unlock=i=>i===0?new Date(2026,11,25):new Date(2027,i,1);
+const isOpen=i=>preview||t0>=unlock(i);
+const maps=d=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.n+', '+d.a+', Madrid')+'&query_place_id='+d.p;
+const lock='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="9" y="21" width="30" height="22" rx="5" fill="currentColor"/><circle cx="24" cy="31" r="3.2" fill="var(--lock)"/><rect x="22.6" y="32" width="2.8" height="6" rx="1.4" fill="var(--lock)"/></svg>';
+
+function render(){
+ const grid=document.getElementById('grid');
+ grid.innerHTML=D.map((d,i)=>{
+  if(!isOpen(i)){
+   const when=i===0?'el día de Navidad':'el 1 de '+M[i];
+   return `<article class="m lk" aria-label="${M[i]}, sitio sorpresa">${lock}<div class="mes">${M[i]}</div><p>Sitio sorpresa. Se desvela ${when}.</p></article>`;
+  }
+  const now=t0.getFullYear()===2027&&t0.getMonth()===i;
+  const done=hechos.includes(i);
+  return `<article class="m${now?' now':''}${done?' done':''}">
+   ${now?'<span class="tag">Este mes</span>':''}
+   ${done?'<div class="stamp">¡Hecho!</div>':''}
+   <div class="mes">${M[i][0].toUpperCase()+M[i].slice(1)}</div>
+   <h3>${d.n}</h3>
+   <div class="z">${d.z} · ${d.a}</div>
+   <p>${d.why}</p>
+   <p class="plan">${d.plan}</p>
+   <p class="note">${d.note}</p>
+   <div class="foot"><a href="${maps(d)}" target="_blank" rel="noopener">Cómo llegar →</a><button type="button" data-i="${i}" aria-pressed="${done}">${done?'Hecho':'Marcar como hecho'}</button></div>
+  </article>`;
+ }).join('');
+ const opened=D.map((d,i)=>isOpen(i)),n=opened.filter(Boolean).length;
+ document.getElementById('track').innerHTML=D.map((d,i)=>`<i class="${hechos.includes(i)?'ok':opened[i]?'on':''}"></i>`).join('');
+ const nx=opened.indexOf(false);
+ let s=`<span>Desvelados: <b>${n} de 12</b></span><span>Hechos: <b>${hechos.length}</b></span>`;
+ if(nx>-1){
+  const days=Math.round((unlock(nx)-t0)/864e5);
+  const fecha=nx===0?'el 25 de diciembre':'el 1 de '+M[nx];
+  s+=`<span>El próximo sitio se desvela ${fecha} (${days===1?'mañana':'faltan '+days+' días'})</span>`;
+ }else s+='<span>¡Ya están todos desvelados!</span>';
+ document.getElementById('status').innerHTML=s;
+}
+
+document.getElementById('grid').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i;
+ hechos=hechos.includes(i)?hechos.filter(x=>x!==i):[...hechos,i];
+ put(KEY,hechos);render();
+});
+
+const env=document.getElementById('env'),carta=document.getElementById('carta'),hint=document.getElementById('hint');
+function abrir(fast){
+ env.classList.add('open');
+ setTimeout(()=>{env.classList.add('gone');hint.style.display='none';carta.classList.add('show');put(KO,1)},fast?0:750);
+}
+env.addEventListener('click',()=>abrir(false));
+if(get(KO))abrir(true);
+if(preview)document.getElementById('prev').style.display='block';
+render();
+}
+</script>
+</body>
+</html>
