@@ -188,6 +188,13 @@ button{font:inherit;cursor:pointer}
 .foto{margin:16px auto 0;max-width:360px;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 34px -18px rgba(0,0,0,.55);transform:rotate(-2deg);animation:mat var(--bounce-d,.6s) var(--bounce,cubic-bezier(.34,1.4,.64,1)) both}
 .foto.r{transform:rotate(2deg)}
 .foto img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;border-radius:3px}
+/* puzle */
+.puz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:330px;aspect-ratio:2/3;margin:6px auto 0;padding:3px;background:#2c2629;border-radius:12px;transition:gap .4s,padding .4s}
+.pzt{border:0;padding:0;border-radius:6px;background-size:300% 300%;background-repeat:no-repeat;background-color:var(--tile);position:relative;transition:transform .12s ease-out,box-shadow .2s;touch-action:manipulation}
+.pzt.sel{box-shadow:inset 0 0 0 4px #f5b82e;transform:scale(.94)}
+.puz.done{gap:0;padding:0;box-shadow:0 0 0 4px #f5b82e}.puz.done .pzt{border-radius:0}
+.noimg .pzt::after{content:attr(data-k);position:absolute;inset:0;display:grid;place-items:center;font:600 28px Fraunces,Georgia,serif;color:var(--ink)}
+.pzref{max-width:200px;margin:14px auto 0}.pzref img{display:block;width:100%;border-radius:8px;border:6px solid #fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
 /* anagrama */
 .ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ans{min-height:68px;padding:8px;border-radius:16px;border:2px dashed var(--jam);margin-bottom:18px;transition:border-color .2s,background-color .2s}
@@ -335,7 +342,7 @@ const S=[
   riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nSi ya sabes quién soy, no te quedes mirando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
  {place:'La televisión',story:'Tranquila, ahora sigue la película. Pero antes, encuentra las seis parejas navideñas.',game:'memoria',letter:'R',
   riddle:'Mañana y noche me llenas de pasta\ny froto tus dientes hasta que dices «basta».\nTengo el pelo tieso y nunca me peino,\ny paso el día de pie junto a mi compañero.\nSi quieres la cuarta prueba, no te lo pienses más:\nmira debajo de donde descansamos y la encontrarás.',hint:'Debajo del posacepillos de dientes.'},
- {place:'Los cepillos de dientes',story:'Papá Noel quiere verte sonreír. Para la aguja justo en la zona dorada tres veces y tendrás una sonrisa de anuncio.',game:'cafe',letter:'N',
+ {place:'Los cepillos de dientes',story:'Papá Noel ha encontrado una foto muy especial… y se le ha roto en nueve trozos. Recomponla: toca dos piezas para cambiarlas de sitio.',game:'puzle',letter:'N',
   riddle:'Rubén se los pone cada día y no se ven,\ncasi todos son negros, y alguno amarillo o rojo también.\nLos de colores, ya lo sé, te parecen un horror,\npero él jura que le dan suerte y buen humor.\nBusca dónde descansan cuando no los lleva puestos:\nla última prueba duerme entre todos estos.',hint:'En la cómoda, en el cajón de los calzoncillos de Rubén.'},
  {place:'El cajón de Rubén',story:'Sí, has tenido que rebuscar entre los calzoncillos de Rubén. Papá Noel lo siente mucho. Última prueba: sus duendes se han escondido en la cómoda y asoman por los cajones. Pilla a ocho… pero no toques los calzoncillos.',game:'duendes',letter:'E',riddle:'',hint:''}
 ];
@@ -397,25 +404,23 @@ G.memoria=(el,done)=>{
    else pend={a,b,t:setTimeout(back,950)}}
  });
 };
-G.cafe=(el,done)=>{
- el.innerHTML=`<div class="cups" id="cups">${[0,1,2].map(()=>CUP).join('')}</div><div class="bar" id="bar"><div class="zone" id="zn"></div><div class="nd" id="nd"></div></div><div class="row" style="justify-content:center"><button type="button" class="btn" id="go">¡Ahora!</button></div><p class="msg" id="m">Toca cuando la aguja esté en la zona dorada.</p>`;
- const slow=RM.matches;
- let hits=0,pos=0,dir=1,speed=slow?.35:.55,zs=0,zw=.2,last=performance.now(),raf=0,alive=true,bw=$('bar').clientWidth;
- const nd=$('nd'),ro=new ResizeObserver(()=>{bw=$('bar').clientWidth});ro.observe($('bar'));
- const zone=()=>{zw=Math.max(.12,.2-hits*.03);zs=.08+Math.random()*(.84-zw);$('zn').style.left=zs*100+'%';$('zn').style.width=zw*100+'%'};
- const tick=t=>{if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}nd.style.transform=`translate3d(${pos*bw}px,0,0)`;raf=requestAnimationFrame(tick)};
- zone();raf=requestAnimationFrame(tick);
- const msgs=['Uy, te has quedado corta.','Te has pasado frotando.','Casi, casi… otra vez.'];
- /* cuenta en el instante en que el dedo toca, no al soltarlo */
- const hit=()=>{if(!alive)return;
-  if(pos>=zs&&pos<=zs+zw){hits++;$('cups').children[hits-1].classList.add('on');buzz(12);$('m').textContent=hits<3?`¡Diente ${hits} reluciente!`:'¡Sonrisa perfecta!';
-   if(hits===3){alive=false;cancelAnimationFrame(raf);ro.disconnect();setTimeout(done,650)}else{speed+=slow?.08:.18;zone()}}
-  else{$('m').textContent=msgs[Math.floor(Math.random()*msgs.length)];shake($('bar'));buzz(ERR)}
- };
- const go=$('go');
- go.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();hit()});
- go.addEventListener('click',e=>{if(e.detail===0)hit()});
- return()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect()};
+G.puzle=(el,done)=>{
+ /* puzle de 9 piezas: toca dos para cambiarlas de sitio */
+ const SRC='foto-puzle.jpg';let order,sel=-1,fin=false;
+ do{order=shuffle([0,1,2,3,4,5,6,7,8])}while(order.filter((k,i)=>k===i).length>2);
+ el.innerHTML=`<p class="count" id="pc"></p><div class="puz" id="pz"></div><div class="row" style="justify-content:center;margin-top:16px"><button type="button" class="btn ghost" id="ver">Ver la foto entera</button></div><div class="pzref" id="ref" hidden><img src="${SRC}" alt="La foto completa del puzle"></div><p class="msg" id="m">Toca dos piezas para cambiarlas de sitio.</p>`;
+ const pz=$('pz'),im=new Image();im.onerror=()=>pz.classList.add('noimg');im.src=SRC;
+ const draw=()=>{const before=new Map();pz.querySelectorAll('.pzt').forEach(t=>before.set(t.dataset.k,t.getBoundingClientRect()));
+  pz.innerHTML=order.map((k,i)=>`<button type="button" class="pzt${sel===i?' sel':''}${k===i?' ok':''}" data-i="${i}" data-k="${k}" aria-label="Pieza ${k+1}, en el hueco ${i+1}" style="background-image:url(${SRC});background-position:${(k%3)*50}% ${Math.floor(k/3)*50}%"></button>`).join('');
+  pz.querySelectorAll('.pzt').forEach(t=>{const r=before.get(t.dataset.k);if(r)fly(t,r);t.onclick=()=>tap(+t.dataset.i)});
+  const n=order.filter((k,i)=>k===i).length;$('pc').textContent=`Piezas en su sitio: ${n} de 9`};
+ const tap=i=>{if(fin)return;
+  if(sel<0){sel=i;draw();return}
+  if(sel===i){sel=-1;draw();return}
+  [order[sel],order[i]]=[order[i],order[sel]];sel=-1;buzz(6);draw();
+  if(order.every((k,j)=>k===j)){fin=true;pz.classList.add('done');$('ver').closest('.row').style.display='none';$('ref').hidden=true;buzz(15);$('m').textContent='¡Foto completa!';setTimeout(done,1300)}};
+ $('ver').onclick=()=>{const r=$('ref');r.hidden=!r.hidden;$('ver').textContent=r.hidden?'Ver la foto entera':'Ocultar la foto'};
+ draw();
 };
 G.duendes=(el,done)=>{
  const GOAL=8,BX=[['#2a2326','#c0392b','Eso son unos calzoncillos de Rubén, no un duende. Resta uno.'],['#f5c518','#d7263d','¡Los calzoncillos amarillos que no te gustan! Resta uno.'],['#d7263d','#2a2326','Los rojos tampoco son un duende. Resta uno.']];
@@ -515,7 +520,7 @@ function reward(i,fresh){
 }
 function station(i){
  const s=S[i],app=$('app');
- app.innerHTML=`<div class="sh"><div><p class="kick">Prueba ${i+1} de 5 · ${s.place}</p><h2>${['La misión','El desorden','Pausa publicitaria','Sonrisa de anuncio','Duendes en la cómoda'][i]}</h2></div><div class="art">${ART[ARTS[i]]}</div></div><p class="story">${s.story}</p><div id="zone"></div>`;
+ app.innerHTML=`<div class="sh"><div><p class="kick">Prueba ${i+1} de 5 · ${s.place}</p><h2>${['La misión','El desorden','Pausa publicitaria','Nuestra foto','Duendes en la cómoda'][i]}</h2></div><div class="art">${ART[ARTS[i]]}</div></div><p class="story">${s.story}</p><div id="zone"></div>`;
  const z=$('zone');
  const bind=()=>{const h=$('h');if(h)h.onclick=()=>{$('hh').hidden=false};if(i===4)safe($('safe'))};
  const win=()=>{if(!st.s.includes(i)){st.s.push(i);store()}buzz(18);slots();z.innerHTML=reward(i,true);bind();
