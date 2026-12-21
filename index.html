@@ -11,90 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
-<script>(()=>{
- /* Muelles al estilo Apple: amortiguación + respuesta, convertidos a curvas CSS linear() */
- const curve=(z,r)=>{
-  const w=2*Math.PI/r,wd=w*Math.sqrt(Math.max(0,1-z*z));
-  const x=t=>z<1?1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)):1-Math.exp(-w*t)*(1+w*t);
-  let T=0;for(let t=0;t<3;t+=1/480)if(Math.abs(1-x(t))>.001)T=t;T+=1/480;
-  const p=[];for(let i=0;i<=40;i++)p.push(+x(T*i/40).toFixed(4));p[40]=1;
-  return{e:'linear('+p.join(',')+')',d:+T.toFixed(3)};
- };
- const ok=!!(window.CSS&&CSS.supports&&CSS.supports('transition-timing-function','linear(0, 1)'));
- const S={smooth:curve(1,.42),snap:curve(1,.28),bounce:curve(.72,.42),flip:curve(.82,.5),stamp:curve(.6,.36)};
- const root=document.documentElement.style;
- for(const k in S){S[k].ok=ok;if(ok){root.setProperty('--'+k,S[k].e);root.setProperty('--'+k+'-d',S[k].d+'s')}}
- window.SPR=S;
- window.EZ=k=>ok?S[k].e:'cubic-bezier(.32,.72,0,1)';
- /* Muelle en JavaScript: parte del valor actual y hereda la velocidad (para gestos) */
- window.springTo=({from,to,v=0,z=1,resp=.4,onUpdate,onDone})=>{
-  const k=(2*Math.PI/resp)**2,c=4*Math.PI*z/resp;let x=from,vel=v,last=null,id=0,live=true;
-  const step=t=>{if(!live)return;if(last===null)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
-   const n=Math.max(1,Math.ceil(dt*240)),h=dt/n;
-   for(let i=0;i<n;i++){const a=-k*(x-to)-c*vel;vel+=a*h;x+=vel*h}
-   if(Math.abs(x-to)<.002&&Math.abs(vel)<.02){x=to;vel=0;onUpdate(x);live=false;onDone&&onDone();return}
-   onUpdate(x);id=requestAnimationFrame(step)};
-  id=requestAnimationFrame(step);
-  return{stop(){live=false;cancelAnimationFrame(id)},get v(){return vel},get x(){return x}};
- };
- /* Proyección de la inercia (la misma función que usa Apple) */
- window.project=(v,d=.998)=>v/1000*d/(1-d);
- window.rubber=(o,dim,c=.55)=>o*dim*c/(dim+c*Math.abs(o));
- window.velOf=(s,e)=>{const pts=s.concat([{t:e.timeStamp,y:e.clientY}]).filter(p=>e.timeStamp-p.t<=100);
-  if(pts.length<2)return 0;const a=pts[0],b=pts[pts.length-1],dt=(b.t-a.t)/1000;return dt>.004?(b.y-a.y)/dt:0};
- window.buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
- /* En iPhone, :active solo funciona si hay un oyente de toque */
- addEventListener('touchstart',()=>{},{passive:true});
-})();
-</script>
-<script>/* Ilustraciones navideñas: un solo estilo plano, mismos colores en todas */
-const C={red:'#d7263d',red2:'#a61b3a',green:'#2f8a4a',green2:'#1f6a3c',green3:'#17532f',gold:'#f5b82e',gold2:'#d9952a',cream:'#fff6df',white:'#ffffff',blue:'#6fb7e8',brown:'#8a5530',brown2:'#6b3f22',ink:'#3a1520',pink:'#ff8fa3'};
-const star=(cx,cy,r,fill)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)}return `<path d="${d}Z" fill="${fill}" stroke="${fill}" stroke-width="1.5" stroke-linejoin="round"/>`};
-const holly=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-6-3-12-1-16 3 3 0 5 2 5 5-3 0-6 2-7 5 6 1 13-1 18-6z" fill="${C.green}"/><path d="M0 0c6-3 12-1 16 3-3 0-5 2-5 5 3 0 6 2 7 5-6 1-13-1-18-6z" fill="${C.green2}"/><circle cx="-3" cy="-2" r="3.4" fill="${C.red}"/><circle cx="3" cy="-3" r="3.4" fill="${C.red}"/><circle cx="0" cy="2.5" r="3.4" fill="${C.red}"/><circle cx="-4" cy="-3" r="1" fill="#fff" opacity=".7"/></g>`;
-const ART={
- tree:`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="122" rx="40" ry="6" fill="#000" opacity=".12"/><rect x="52" y="104" width="16" height="16" rx="2" fill="${C.brown}"/><path d="M60 18 34 54h12L24 82h14L14 110h92L82 82h14L74 54h12z" fill="${C.green}"/><path d="M60 18 34 54h12L24 82h14L14 110h46z" fill="${C.green2}" opacity=".35"/><path d="M40 60q20 10 40-4M32 88q28 12 56-6" fill="none" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="70" r="5" fill="${C.red}"/><circle cx="74" cy="74" r="5" fill="${C.blue}"/><circle cx="62" cy="46" r="4.5" fill="${C.red}"/><circle cx="40" cy="98" r="5" fill="${C.gold}"/><circle cx="66" cy="96" r="5" fill="${C.white}"/><circle cx="88" cy="100" r="5" fill="${C.red}"/>${star(60,16,13,C.gold)}</svg>`,
- gift:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="44" ry="6" fill="#000" opacity=".12"/><rect x="18" y="50" width="84" height="60" rx="5" fill="${C.red}"/><rect x="18" y="50" width="42" height="60" rx="5" fill="${C.red2}" opacity=".35"/><rect x="12" y="36" width="96" height="20" rx="5" fill="#ef4058"/><rect x="52" y="36" width="16" height="74" fill="${C.gold}"/><path d="M60 36c-10-18-30-20-30-8 0 8 16 9 30 8zM60 36c10-18 30-20 30-8 0 8-16 9-30 8z" fill="${C.gold}"/><path d="M60 36c-8-12-20-14-21-8M60 36c8-12 20-14 21-8" fill="none" stroke="${C.gold2}" stroke-width="2.5" stroke-linecap="round"/><circle cx="60" cy="36" r="6" fill="${C.gold2}"/></svg>`,
- books:`<svg viewBox="0 0 130 110" aria-hidden="true"><rect x="8" y="98" width="114" height="8" rx="3" fill="${C.brown}"/><rect x="18" y="34" width="20" height="64" rx="3" fill="${C.red}"/><rect x="18" y="44" width="20" height="5" fill="${C.gold}"/><rect x="18" y="84" width="20" height="5" fill="${C.gold}"/><rect x="40" y="22" width="18" height="76" rx="3" fill="${C.green}"/><rect x="44" y="34" width="10" height="20" rx="2" fill="${C.cream}"/><rect x="60" y="40" width="24" height="58" rx="3" fill="${C.gold}"/><rect x="60" y="48" width="24" height="4" fill="${C.red2}"/><rect x="60" y="86" width="24" height="4" fill="${C.red2}"/><g transform="rotate(14 98 98)"><rect x="88" y="30" width="18" height="68" rx="3" fill="${C.blue}"/><rect x="88" y="40" width="18" height="4" fill="${C.white}"/></g>${holly(46,22,1.1)}</svg>`,
- tv:`<svg viewBox="0 0 130 112" aria-hidden="true"><path d="M48 22 34 4M82 22 98 6" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="4" r="4" fill="${C.red}"/><circle cx="98" cy="6" r="4" fill="${C.gold}"/><rect x="10" y="22" width="110" height="78" rx="14" fill="${C.ink}"/><rect x="20" y="31" width="76" height="60" rx="8" fill="${C.blue}"/><path d="M20 76q20-14 38-4t38 0v11a8 8 0 0 1-8 8H28a8 8 0 0 1-8-8z" fill="${C.white}"/><path d="M58 70 50 82h5l-7 9h20l-7-9h5z" fill="${C.green}"/><circle cx="34" cy="42" r="2" fill="#fff"/><circle cx="76" cy="38" r="2.5" fill="#fff"/><circle cx="52" cy="50" r="1.8" fill="#fff"/><circle cx="86" cy="54" r="2" fill="#fff"/><circle cx="108" cy="44" r="5" fill="${C.gold}"/><circle cx="108" cy="60" r="5" fill="${C.red}"/><rect x="102" y="72" width="12" height="3" rx="1.5" fill="#6a4a52"/><rect x="102" y="78" width="12" height="3" rx="1.5" fill="#6a4a52"/><path d="M30 100l-6 10M100 100l6 10" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/></svg>`,
- brushes:`<svg viewBox="0 0 110 120" aria-hidden="true"><g transform="rotate(-14 50 60)"><rect x="40" y="6" width="9" height="84" rx="4.5" fill="${C.red}"/><rect x="38" y="6" width="13" height="22" rx="3" fill="${C.white}" stroke="#e6d9c3" stroke-width="1.5"/></g><g transform="rotate(12 64 60)"><rect x="58" y="4" width="9" height="86" rx="4.5" fill="${C.green}"/><rect x="56" y="4" width="13" height="22" rx="3" fill="${C.white}" stroke="#e6d9c3" stroke-width="1.5"/></g><path d="M24 64h62l-7 48a6 6 0 0 1-6 5H37a6 6 0 0 1-6-5z" fill="${C.gold}"/><path d="M24 64h31l-3 53H37a6 6 0 0 1-6-5z" fill="#fff" opacity=".22"/><rect x="22" y="60" width="66" height="10" rx="5" fill="${C.gold2}"/><path d="M55 84c-10-9-24-8-22 0 1 5 12 4 22 0zM55 84c10-9 24-8 22 0-1 5-12 4-22 0z" fill="${C.red}"/><path d="M53 86l-8 16 6-2 3 6 3-18zM57 86l8 16-6-2-3 6-3-18z" fill="${C.red2}"/><circle cx="55" cy="84" r="5" fill="${C.red2}"/></svg>`,
- stocking:`<svg viewBox="0 0 100 124" aria-hidden="true"><path d="M50 2v10" stroke="${C.gold2}" stroke-width="3"/><rect x="30" y="10" width="44" height="22" rx="10" fill="${C.white}"/><path d="M34 32h38v40l14 14a16 16 0 0 1-22 24L38 90a16 16 0 0 1-4-11z" fill="${C.red}"/><path d="M68 92a16 16 0 0 0 18 18 16 16 0 0 0 0-24l-6-6z" fill="${C.green}"/><path d="M34 70h38v8H34z" fill="${C.gold}"/><circle cx="46" cy="50" r="3" fill="#fff" opacity=".85"/><circle cx="60" cy="58" r="3" fill="#fff" opacity=".85"/><circle cx="50" cy="84" r="3" fill="#fff" opacity=".85"/><path d="M36 16h32M38 25h28" stroke="#eadfcc" stroke-width="3" stroke-linecap="round"/></svg>`,
- sofa:`<svg viewBox="0 0 150 100" aria-hidden="true"><rect x="22" y="18" width="106" height="44" rx="14" fill="${C.green}"/><rect x="6" y="40" width="28" height="46" rx="12" fill="${C.green2}"/><rect x="116" y="40" width="28" height="46" rx="12" fill="${C.green2}"/><rect x="28" y="54" width="94" height="30" rx="8" fill="${C.green}"/><rect x="34" y="44" width="40" height="18" rx="7" fill="${C.red}"/><g transform="rotate(-8 96 50)"><rect x="80" y="38" width="30" height="22" rx="4" fill="${C.gold}"/><rect x="92" y="38" width="6" height="22" fill="${C.red}"/></g><rect x="20" y="84" width="8" height="10" rx="2" fill="${C.brown2}"/><rect x="122" y="84" width="8" height="10" rx="2" fill="${C.brown2}"/>${star(130,12,8,C.gold)}${star(18,20,5,C.gold)}</svg>`,
- safe:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="22" width="88" height="88" rx="10" fill="${C.green2}"/><rect x="16" y="22" width="88" height="88" rx="10" fill="none" stroke="${C.green3}" stroke-width="4"/><rect x="54" y="22" width="12" height="88" fill="${C.gold}"/><rect x="16" y="60" width="88" height="12" fill="${C.gold}"/><path d="M60 22c-10-18-30-18-28-6 2 8 16 8 28 6zM60 22c10-18 30-18 28-6-2 8-16 8-28 6z" fill="${C.gold}"/><circle cx="60" cy="66" r="14" fill="${C.ink}"/><circle cx="60" cy="66" r="9" fill="none" stroke="${C.gold}" stroke-width="3" stroke-dasharray="3 3"/><circle cx="60" cy="66" r="3" fill="${C.gold}"/></svg>`,
- bauble:(fill,txt,ink='#fff',dim=false)=>`<svg viewBox="0 0 60 70" aria-hidden="true"><rect x="23" y="4" width="14" height="10" rx="2" fill="${dim?'rgba(255,243,214,.5)':'#e6c36a'}"/><circle cx="30" cy="40" r="26" fill="${dim?'none':fill}" ${dim?'stroke="rgba(255,243,214,.7)" stroke-width="2.5" stroke-dasharray="5 5"':''}/>${dim?'':`<ellipse cx="21" cy="30" rx="7" ry="10" transform="rotate(30 21 30)" fill="#fff" opacity=".28"/>`}<text x="30" y="49" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="26" fill="${ink}">${txt}</text></svg>`,
- flake:`<svg viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<g transform="rotate(${a} 20 20)"><path d="M20 3v34M15 7l5 5 5-5M15 33l5-5 5 5"/></g>`).join('')}</g></svg>`,
- holly:`<svg viewBox="-20 -14 40 24" aria-hidden="true">${holly(0,0,1)}</svg>`,
- elf:`<svg viewBox="0 0 90 80" aria-hidden="true"><path d="M14 52c-8-2-12 4-8 9 4 4 10 2 12-2zM76 52c8-2 12 4 8 9-4 4-10 2-12-2z" fill="#f2b48a"/><circle cx="45" cy="56" r="26" fill="#f6c9a0"/><path d="M18 46C20 22 36 6 60 4c-4 8-2 16 4 24 4 6 8 12 8 18z" fill="${C.green}"/><path d="M18 46c18-8 36-8 54 0" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round"/><circle cx="62" cy="5" r="6" fill="${C.gold}"/><circle cx="36" cy="56" r="3.6" fill="${C.ink}"/><circle cx="54" cy="56" r="3.6" fill="${C.ink}"/><circle cx="37" cy="54.8" r="1.2" fill="#fff"/><circle cx="55" cy="54.8" r="1.2" fill="#fff"/><circle cx="29" cy="64" r="4.5" fill="${C.pink}" opacity=".7"/><circle cx="61" cy="64" r="4.5" fill="${C.pink}" opacity=".7"/><path d="M38 66q7 7 14 0" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linecap="round"/></svg>`,
- boxers:(fill,dot)=>`<svg viewBox="0 0 90 74" aria-hidden="true"><path d="M12 14h66l8 52a4 4 0 0 1-4 4H54L45 40l-9 30H8a4 4 0 0 1-4-4z" fill="${fill}"/><rect x="10" y="6" width="70" height="12" rx="3" fill="${dot}"/><g fill="${dot}"><circle cx="24" cy="32" r="3.2"/><circle cx="40" cy="28" r="3.2"/><circle cx="58" cy="30" r="3.2"/><circle cx="72" cy="40" r="3.2"/><circle cx="18" cy="50" r="3.2"/><circle cx="66" cy="56" r="3.2"/><circle cx="30" cy="60" r="3.2"/></g></svg>`,
- star:`<svg viewBox="0 0 40 40" aria-hidden="true">${star(20,21,18,C.gold)}</svg>`,
- wrap:(i)=>{const W=[[C.red,C.gold,'dots'],[C.green,C.red,'stripes'],[C.gold,C.red2,'stars'],[C.blue,C.white,'dots'],['#c44d9a',C.gold,'stripes'],[C.gold,C.green2,'dots'],[C.green2,C.gold,'dots'],[C.red2,C.white,'stripes'],['#ff7a3d',C.green2,'stars'],[C.green,C.white,'dots'],[C.blue,C.red,'stripes'],[C.red,C.white,'stars']][i%12];
-  const [bg,rb,pt]=W,id='w'+i;
-  const pat=pt==='dots'?`<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#fff" opacity=".55"/><circle cx="11" cy="11" r="2.4" fill="#fff" opacity=".55"/></pattern>`:pt==='stripes'?`<pattern id="${id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height="12" fill="#fff" opacity=".35"/></pattern>`:`<pattern id="${id}" width="22" height="22" patternUnits="userSpaceOnUse">${star(6,7,4.5,'rgba(255,255,255,.6)')}${star(17,17,3.5,'rgba(255,255,255,.6)')}</pattern>`;
-  return `<svg viewBox="0 0 120 110" aria-hidden="true"><defs>${pat}</defs><rect x="14" y="40" width="92" height="64" rx="6" fill="${bg}"/><rect x="14" y="40" width="92" height="64" rx="6" fill="url(#${id})"/><rect x="8" y="26" width="104" height="20" rx="6" fill="${bg}"/><rect x="8" y="26" width="104" height="20" rx="6" fill="url(#${id})"/><rect x="8" y="40" width="104" height="5" fill="#000" opacity=".12"/><rect x="53" y="26" width="14" height="78" fill="${rb}"/><path d="M60 26c-9-16-27-18-26-7 1 7 14 8 26 7zM60 26c9-16 27-18 26-7-1 7-14 8-26 7z" fill="${rb}"/><circle cx="60" cy="26" r="5.5" fill="${rb}"/><circle cx="60" cy="26" r="5.5" fill="#000" opacity=".15"/></svg>`}
-};
-/* tira de luces que cuelga a lo ancho; las bombillas parpadean suave */
-function lights(el,{gap=34,sag=16}={}){
- const draw=()=>{const w=el.clientWidth||360,seg=Math.max(2,Math.round(w/150)),sw=w/seg,cols=['#ffd34d','#7ee08a','#ff8fa3','#8ecbff','#fff3c4'];let wire='',bulbs='',k=0;
-  for(let s=0;s<seg;s++){const x0=s*sw,x1=x0+sw;wire+=`M${x0} 4Q${x0+sw/2} ${4+sag*2} ${x1} 4`;
-   const n=Math.max(2,Math.round(sw/gap));for(let j=1;j<n;j++){const t=j/n,x=x0+sw*t,y=4+sag*2*2*t*(1-t),c=cols[k%5],r=(-14+28*t)*(s%2?-1:1)*.6;
-    bulbs+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})"><circle class="glow" cy="12" r="11" fill="${c}" style="animation-delay:${(k*.37%2.4).toFixed(2)}s"/><rect x="-3" y="0" width="6" height="5" rx="1" fill="#2b3a2e"/><ellipse class="bulb" cy="12" rx="5" ry="7.5" fill="${c}" style="animation-delay:${(k*.37%2.4).toFixed(2)}s"/></g>`;k++}}
-  el.innerHTML=`<svg width="${w}" height="${sag*2+30}" viewBox="0 0 ${w} ${sag*2+30}" aria-hidden="true"><path d="${wire}" fill="none" stroke="#2b3a2e" stroke-width="2"/>${bulbs}</svg>`};
- draw();let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,120)});
-}
-/* nieve suave en un lienzo; se para si la pestaña no se ve y no existe con movimiento reducido */
-function snow(cv,{n=46}={}){
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const x=cv.getContext('2d');let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),F=[],raf=0,last=performance.now();
- const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
- const mk=y=>({x:Math.random()*W,y:y??Math.random()*H,r:1+Math.random()*2.6,v:14+Math.random()*26,d:Math.random()*6.28,s:.4+Math.random()*.8});
- size();for(let i=0;i<n;i++)F.push(mk());
- const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
-  for(const f of F){f.y+=f.v*dt;f.d+=f.s*dt;f.x+=Math.sin(f.d)*.35;if(f.y>H+4){Object.assign(f,mk(-4))}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
-  raf=requestAnimationFrame(tick)};
- raf=requestAnimationFrame(tick);
- addEventListener('resize',size);
- document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}});
-}
-</script>
+<script src="kit.js"></script>
+<script src="art.js"></script>
 <style>
 :root{color-scheme:light dark;--m:1;--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22translate%2834%2040%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28130%20118%29%20scale%28.8%29%22%3E%3Cpath%20d%3D%22M0-11v22M-9.5-5.5l19%2011M-9.5%205.5l19-11%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20fill-opacity%3D%22.09%22%3E%3Cpath%20d%3D%22M120%2030l3%207%207%201-5%205%201.5%207-6.5-3.5-6.5%203.5%201.5-7-5-5%207-1z%22%2F%3E%3Cpath%20d%3D%22M50%20140l2%205%205%20.5-4%203.5%201%205-4-2.5-4%202.5%201-5-4-3.5%205-.5z%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2284%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2260%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%22100%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22160%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--hero:#b81d3c;--heroInk:#fff3d6;--band:#1f6a3c;--onband:#fff3d6;--gold:#f5b82e;--ink:#2a0f16;--soft:#6b3a44;--card:#ffffff;--jam:#a61b3a;--tile:#fff3d0;--ok:#1f6f3a;--shadow:rgba(42,15,22,.22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -195,6 +113,18 @@ button{font:inherit;cursor:pointer}
 .puz.done{gap:0;padding:0;box-shadow:0 0 0 4px #f5b82e}.puz.done .pzt{border-radius:0}
 .noimg .pzt::after{content:attr(data-k);position:absolute;inset:0;display:grid;place-items:center;font:600 28px Fraunces,Georgia,serif;color:var(--ink)}
 .pzref{max-width:200px;margin:14px auto 0}.pzref img{display:block;width:100%;border-radius:8px;border:6px solid #fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+/* espera hasta el 25 */
+.wait{text-align:center}
+.wait .wt{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0 0 12px;color:var(--jam)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:360px;margin:0 auto}
+.cd div{background:#b81d3c;color:#ffe3a6;border-radius:14px;padding:12px 4px 10px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.cd b{display:block;font:600 clamp(30px,9vw,42px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
+.cd span{display:block;margin-top:6px;font-size:13px;color:#fff3d6}
+.gbx{display:block;width:150px;margin:22px auto 0;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 90%;transition:transform .12s ease-out}
+.gbx svg{display:block;width:100%;height:auto}
+.gbx:active{transform:scale(.95)}
+.gbx.wig{animation:wig .6s linear}
+@keyframes wig{0%,100%{transform:none}15%{transform:rotate(calc(-10deg*var(--m)))}30%{transform:rotate(calc(9deg*var(--m))) translateY(calc(-6px*var(--m)))}45%{transform:rotate(calc(-6deg*var(--m)))}60%{transform:rotate(calc(4deg*var(--m)))}80%{transform:rotate(calc(-2deg*var(--m)))}}
 /* anagrama */
 .ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ans{min-height:68px;padding:8px;border-radius:16px;border:2px dashed var(--jam);margin-bottom:18px;transition:border-color .2s,background-color .2s}
@@ -532,8 +462,36 @@ function station(i){
 function cover(){
  $('app').innerHTML=`<div class="sh"><div><p class="kick">Navidad 2026</p><h2>Una misión para Cristina</h2></div><div class="art">${ART.gift}</div></div><p class="story">Papá Noel ha escondido tu regalo en casa. Para encontrarlo tendrás que superar cinco pruebas, una por cada código escondido. La primera te espera en el árbol de Navidad: escanéala con la cámara del móvil.</p><div class="box"><p style="margin:0 0 14px">¿Ya tienes el primer código delante? También puedes empezar desde aquí.</p><a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="#prueba-1">Empezar la misión</a></div>`;
 }
+/* ---------- antes del 25: la misión aún no se puede jugar ---------- */
+const OPEN=new Date(2026,11,25,0,0,0);
+const RKEY='mision-papanoel-ruben';
+const isRuben=()=>{try{return localStorage.getItem(RKEY)==='1'}catch(e){return false}};
+const early=()=>Date.now()<OPEN.getTime()&&!isRuben();
+function wait(){
+ const app=$('app');
+ app.innerHTML=`<div class="sh"><div><p class="kick">Todavía no…</p><h2>¡Alto ahí, Cristina!</h2></div><div class="art">${ART.tree}</div></div>
+ <p class="story">Papá Noel aún no ha pasado por casa. Esta misión se abre la mañana del 25 de diciembre: ese día vuelve a escanear este código y empezará la aventura.</p>
+ <div class="box wait"><p class="wt">Faltan</p>
+  <div class="cd" role="timer" aria-live="off"><div><b id="cdD">0</b><span id="cdDl">días</span></div><div><b id="cdH">0</b><span>horas</span></div><div><b id="cdM">0</b><span>min</span></div><div><b id="cdS">0</b><span>seg</span></div></div>
+  <button type="button" class="gbx" id="gbx" aria-label="Un regalo cerrado. Tócalo">${ART.gift}</button>
+  <p class="msg" id="wm">Puedes tocar el regalo… pero no abrirlo.</p>
+ </div>`;
+ const P=['¡Ni se te ocurre abrirlo antes de tiempo!','Sigue cerrado. Bien cerrado.','Papá Noel te está mirando…','Paciencia, que ya queda poco.','Ese lazo no se toca hasta el día 25.','Lo has agitado y suena a… sorpresa.'];
+ let k=0,t=0;
+ const tick=()=>{const d=OPEN.getTime()-Date.now();
+  if(d<=0){clearInterval(t);if(!isRuben()){buzz([20,40,30]);route()}return}
+  const dd=Math.floor(d/864e5),hh=Math.floor(d/36e5)%24,mm=Math.floor(d/6e4)%60,ss=Math.floor(d/1e3)%60;
+  $('cdD').textContent=dd;$('cdDl').textContent=dd===1?'día':'días';$('cdH').textContent=hh;$('cdM').textContent=String(mm).padStart(2,'0');$('cdS').textContent=String(ss).padStart(2,'0')};
+ tick();t=setInterval(tick,1000);
+ $('gbx').addEventListener('pointerdown',e=>{if(e.button>0)return;const g=$('gbx');g.classList.remove('wig');void g.offsetWidth;g.classList.add('wig');buzz(12);$('wm').textContent=P[k++%P.length]});
+ $('gbx').addEventListener('click',e=>{if(e.detail===0){$('wm').textContent=P[k++%P.length]}});
+ return()=>clearInterval(t);
+}
 function route(){
  if(stop){stop();stop=null}
+ /* para Rubén: #soy-ruben deja jugar antes del 25 en su móvil; #soy-cristina lo quita */
+ if(location.hash==='#soy-ruben'||location.hash==='#soy-cristina'){try{location.hash==='#soy-ruben'?localStorage.setItem(RKEY,'1'):localStorage.removeItem(RKEY)}catch(e){}history.replaceState(null,'',location.pathname)}
+ if(early()){stop=wait();slots();window.scrollTo(0,0);return}
  const m=/^#prueba-([1-5])$/.exec(location.hash);
  m?station(+m[1]-1):cover();
  slots();window.scrollTo(0,0);
