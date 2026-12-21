@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a61b3a" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2b0b14" media="(prefers-color-scheme: dark)">
-<title>La misión de Papá Noel</title>
+<title>¡Feliz Navidad!</title>
 <meta name="claude:search" content="Un juego de escape navideño para el móvil con cinco pruebas que se abren escaneando códigos QR escondidos por casa: un trivial, un anagrama, un juego de memoria con iconos de Navidad, un reto de reflejos con una sonrisa perfecta y un mensaje cifrado. Cada prueba da una letra de una caja fuerte final y una adivinanza que lleva al siguiente escondite. Estilo de búsqueda del tesoro navideña en rojo frambuesa y amarillo mantequilla.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%228%22%20y%3D%2226%22%20width%3D%2248%22%20height%3D%2232%22%20rx%3D%224%22%20fill%3D%22%23d7263d%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2218%22%20width%3D%2254%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%23ef4058%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2218%22%20width%3D%228%22%20height%3D%2240%22%20fill%3D%22%23f5b82e%22%2F%3E%3Cpath%20d%3D%22M32%2018c-6-11-18-12-17-5%201%205%209%205%2017%205zM32%2018c6-11%2018-12%2017-5-1%205-9%205-17%205z%22%20fill%3D%22%23f5b82e%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,12 +64,12 @@ button{font:inherit;cursor:pointer}
  <div class="lights" id="lights"></div>
  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
  <div class="in">
-  <div><h1 id="t1">La misión de Papá Noel</h1><small>Cinco pruebas. Cinco letras. Una caja fuerte.</small></div>
+  <div><h1 id="t1">¡Feliz Navidad!</h1><small id="t2">Papá Noel está de camino.</small></div>
   <div class="slots" id="slots" aria-label="Letras conseguidas"></div>
  </div>
  <svg class="drift" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30V14C60 4 110 2 170 10s120 12 190 4 130-14 200-6 140 12 210 4 120-12 190-4 170 10 240 4V30Z" fill="#fff"/></svg>
 </header>
-<div class="bar-c" id="barc" aria-hidden="true"><b>La misión de Papá Noel</b><div class="slots" id="slots2"></div></div>
+<div class="bar-c" id="barc" aria-hidden="true"><b id="t3">¡Feliz Navidad!</b><div class="slots" id="slots2"></div></div>
 
 <style>
 #app{max-width:720px;margin:0 auto}
@@ -120,11 +120,26 @@ button{font:inherit;cursor:pointer}
 .cd div{background:#b81d3c;color:#ffe3a6;border-radius:14px;padding:12px 4px 10px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 .cd b{display:block;font:600 clamp(30px,9vw,42px)/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}
 .cd span{display:block;margin-top:6px;font-size:13px;color:#fff3d6}
-.gbx{display:block;width:150px;margin:22px auto 0;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 90%;transition:transform .12s ease-out}
-.gbx svg{display:block;width:100%;height:auto}
-.gbx:active{transform:scale(.95)}
-.gbx.wig{animation:wig .6s linear}
-@keyframes wig{0%,100%{transform:none}15%{transform:rotate(calc(-10deg*var(--m)))}30%{transform:rotate(calc(9deg*var(--m))) translateY(calc(-6px*var(--m)))}45%{transform:rotate(calc(-6deg*var(--m)))}60%{transform:rotate(calc(4deg*var(--m)))}80%{transform:rotate(calc(-2deg*var(--m)))}}
+.dance{display:block;width:180px;margin:18px auto 0;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+.dance svg{display:block;width:100%;height:auto;overflow:visible}
+.santa g,.santa ellipse.sh{transform-box:view-box}
+.santa .bod{transform-origin:80px 205px;animation:sway 1.1s ease-in-out infinite}
+.santa .armL{transform-origin:52px 110px;animation:armL .55s ease-in-out infinite alternate}
+.santa .armR{transform-origin:108px 110px;animation:armR .55s ease-in-out infinite alternate}
+.santa .legL{transform-origin:70px 162px;animation:legL .55s ease-in-out infinite alternate}
+.santa .legR{transform-origin:90px 162px;animation:legR .55s ease-in-out infinite alternate}
+.santa .hd{transform-origin:80px 98px;animation:head .55s ease-in-out infinite alternate}
+.santa .sh{transform-origin:80px 212px;animation:shad 1.1s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}25%,75%{transform:translateY(-12px)}50%{transform:rotate(6deg)}}
+@keyframes armL{from{transform:rotate(20deg)}to{transform:rotate(-55deg)}}
+@keyframes armR{from{transform:rotate(-55deg)}to{transform:rotate(20deg)}}
+@keyframes legL{from{transform:rotate(-4deg)}to{transform:rotate(14deg)}}
+@keyframes legR{from{transform:rotate(-14deg)}to{transform:rotate(4deg)}}
+@keyframes head{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes shad{0%,100%,50%{transform:scaleX(1)}25%,75%{transform:scaleX(.8)}}
+.dance.spin svg{animation:spin .8s cubic-bezier(.3,.7,.3,1)}
+@keyframes spin{0%{transform:none}40%{transform:translateY(-26px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.santa *,.dance.spin svg{animation:none!important}}
 /* anagrama */
 .ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ans{min-height:68px;padding:8px;border-radius:16px;border:2px dashed var(--jam);margin-bottom:18px;transition:border-color .2s,background-color .2s}
@@ -236,7 +251,7 @@ footer .trees{display:flex;justify-content:center;align-items:flex-end;gap:2px;m
 footer .trees span{display:block}footer .trees svg{display:block;width:100%;height:auto}
 footer button{background:none;border:0;color:#7a3a4c;text-decoration:underline;min-height:44px}
 </style>
-<footer><svg class="hill" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20C1110 38 1010 40 900 28S700 6 600 20 400 42 300 30 110 12 0 24Z" fill="var(--band)"/></svg><div class="trees" id="trees" aria-hidden="true"></div><button type="button" id="reset">Empezar la misión de cero</button></footer>
+<footer><svg class="hill" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20C1110 38 1010 40 900 28S700 6 600 20 400 42 300 30 110 12 0 24Z" fill="var(--band)"/></svg><div class="trees" id="trees" aria-hidden="true"></div><button type="button" id="reset" hidden>Empezar la misión de cero</button></footer>
 
 <script>
 {
@@ -467,31 +482,41 @@ const OPEN=new Date(2026,11,25,0,0,0);
 const RKEY='mision-papanoel-ruben';
 const isRuben=()=>{try{return localStorage.getItem(RKEY)==='1'}catch(e){return false}};
 const early=()=>Date.now()<OPEN.getTime()&&!isRuben();
+const SANTA='<svg class="santa" viewBox="0 0 160 220" aria-hidden="true"><ellipse cx="80" cy="212" rx="46" ry="6" fill="#000" opacity=".15" class="sh"/><g class="bod"> <g class="legL"><rect x="62" y="160" width="17" height="30" rx="6" fill="#c8203b"/><rect x="54" y="184" width="27" height="15" rx="7" fill="#2a2326"/></g> <g class="legR"><rect x="81" y="160" width="17" height="30" rx="6" fill="#c8203b"/><rect x="79" y="184" width="27" height="15" rx="7" fill="#2a2326"/></g> <g class="armL"><rect x="20" y="102" width="34" height="17" rx="8.5" fill="#d7263d"/><rect x="18" y="101" width="9" height="19" rx="4" fill="#fff"/><circle cx="15" cy="110.5" r="8" fill="#fff"/></g> <g class="armR"><rect x="106" y="102" width="34" height="17" rx="8.5" fill="#d7263d"/><rect x="133" y="101" width="9" height="19" rx="4" fill="#fff"/><circle cx="145" cy="110.5" r="8" fill="#fff"/></g> <ellipse cx="80" cy="132" rx="38" ry="40" fill="#d7263d"/> <ellipse cx="68" cy="122" rx="10" ry="18" fill="#fff" opacity=".12"/> <rect x="75" y="94" width="10" height="76" rx="5" fill="#fff"/> <path d="M44 156q36 22 72 0v8q-36 20-72 0z" fill="#fff"/> <rect x="42" y="132" width="76" height="11" rx="3" fill="#2a2326"/> <rect x="72" y="130" width="16" height="15" rx="3" fill="none" stroke="#f5b82e" stroke-width="3.5"/> <g class="hd">  <circle cx="80" cy="72" r="24" fill="#f6c9a0"/>  <path d="M55 70q-2 30 25 44 27-14 25-44-6 10-25 10-19 0-25-10z" fill="#fff"/>  <ellipse cx="72" cy="82" rx="9" ry="5" fill="#fff"/><ellipse cx="88" cy="82" rx="9" ry="5" fill="#fff"/>  <ellipse cx="72" cy="83" rx="8" ry="4" fill="#e9dfd2"/><ellipse cx="88" cy="83" rx="8" ry="4" fill="#e9dfd2"/>  <circle cx="80" cy="76" r="4.5" fill="#f08a7a"/>  <path d="M68 66q3-3 6 0M86 66q3-3 6 0" fill="none" stroke="#3a1520" stroke-width="2.6" stroke-linecap="round"/>  <circle cx="64" cy="75" r="4" fill="#ff8fa3" opacity=".6"/><circle cx="96" cy="75" r="4" fill="#ff8fa3" opacity=".6"/>  <path d="M56 56q4-34 40-34 22 2 30 14-10-2-18 2 6 8 2 18z" fill="#d7263d"/>  <rect x="52" y="50" width="56" height="12" rx="6" fill="#fff"/>  <circle class="pom" cx="126" cy="38" r="8" fill="#fff"/> </g></g></svg>';
+function chrome(play){
+ $('t1').textContent=play?'La misión de Papá Noel':'¡Feliz Navidad!';
+ $('t2').textContent=play?'Cinco pruebas. Cinco letras. Una caja fuerte.':'Papá Noel está de camino.';
+ $('t3').textContent=$('t1').textContent;document.title=play?'La misión de Papá Noel':'¡Feliz Navidad!';
+ $('slots').hidden=$('slots2').hidden=!play;$('reset').hidden=!play;
+}
 function wait(){
+ chrome(false);
  const app=$('app');
  app.innerHTML=`<div class="sh"><div><p class="kick">Todavía no…</p><h2>¡Alto ahí, Cristina!</h2></div><div class="art">${ART.tree}</div></div>
- <p class="story">Papá Noel aún no ha pasado por casa. Esta misión se abre la mañana del 25 de diciembre: ese día vuelve a escanear este código y empezará la aventura.</p>
+ <p class="story">Papá Noel todavía no ha pasado por casa. Vuelve a escanear este código la mañana del 25 de diciembre.</p>
  <div class="box wait"><p class="wt">Faltan</p>
   <div class="cd" role="timer" aria-live="off"><div><b id="cdD">0</b><span id="cdDl">días</span></div><div><b id="cdH">0</b><span>horas</span></div><div><b id="cdM">0</b><span>min</span></div><div><b id="cdS">0</b><span>seg</span></div></div>
-  <button type="button" class="gbx" id="gbx" aria-label="Un regalo cerrado. Tócalo">${ART.gift}</button>
-  <p class="msg" id="wm">Puedes tocar el regalo… pero no abrirlo.</p>
+  <button type="button" class="dance" id="gbx" aria-label="Papá Noel bailando. Tócalo">${SANTA}</button>
+  <p class="msg" id="wm">Papá Noel está bailando de impaciencia. Tócalo.</p>
  </div>`;
- const P=['¡Ni se te ocurre abrirlo antes de tiempo!','Sigue cerrado. Bien cerrado.','Papá Noel te está mirando…','Paciencia, que ya queda poco.','Ese lazo no se toca hasta el día 25.','Lo has agitado y suena a… sorpresa.'];
+ const P=['¡Jo, jo, jo! Todavía no.','Papá Noel está ensayando su baile para el día 25.','Paciencia, que ya queda poco.','¿Otra vez por aquí? Vuelve el día 25.','Papá Noel te está mirando…','Un poco más de baile y ya llega.'];
  let k=0,t=0;
  const tick=()=>{const d=OPEN.getTime()-Date.now();
-  if(d<=0){clearInterval(t);if(!isRuben()){buzz([20,40,30]);route()}return}
+  if(d<=0){clearInterval(t);buzz([20,40,30]);route();return}
   const dd=Math.floor(d/864e5),hh=Math.floor(d/36e5)%24,mm=Math.floor(d/6e4)%60,ss=Math.floor(d/1e3)%60;
   $('cdD').textContent=dd;$('cdDl').textContent=dd===1?'día':'días';$('cdH').textContent=hh;$('cdM').textContent=String(mm).padStart(2,'0');$('cdS').textContent=String(ss).padStart(2,'0')};
  tick();t=setInterval(tick,1000);
- $('gbx').addEventListener('pointerdown',e=>{if(e.button>0)return;const g=$('gbx');g.classList.remove('wig');void g.offsetWidth;g.classList.add('wig');buzz(12);$('wm').textContent=P[k++%P.length]});
- $('gbx').addEventListener('click',e=>{if(e.detail===0){$('wm').textContent=P[k++%P.length]}});
+ const g=$('gbx');
+ g.addEventListener('pointerdown',e=>{if(e.button>0)return;g.classList.remove('spin');void g.offsetWidth;g.classList.add('spin');buzz(12);$('wm').textContent=P[k++%P.length]});
+ g.addEventListener('click',e=>{if(e.detail===0)$('wm').textContent=P[k++%P.length]});
  return()=>clearInterval(t);
 }
 function route(){
  if(stop){stop();stop=null}
  /* para Rubén: #soy-ruben deja jugar antes del 25 en su móvil; #soy-cristina lo quita */
  if(location.hash==='#soy-ruben'||location.hash==='#soy-cristina'){try{location.hash==='#soy-ruben'?localStorage.setItem(RKEY,'1'):localStorage.removeItem(RKEY)}catch(e){}history.replaceState(null,'',location.pathname)}
- if(early()){stop=wait();slots();window.scrollTo(0,0);return}
+ if(early()){stop=wait();window.scrollTo(0,0);return}
+ chrome(true);
  const m=/^#prueba-([1-5])$/.exec(location.hash);
  m?station(+m[1]-1):cover();
  slots();window.scrollTo(0,0);
