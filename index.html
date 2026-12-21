@@ -185,6 +185,9 @@ button{font:inherit;cursor:pointer}
 .opts button.yes{background:var(--ok);border-color:var(--ok);color:#fff}
 .opts button.yes::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:15px;margin-top:-10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);animation:land var(--bounce-d,.5s) var(--bounce,ease-out) both}
 .count{font-size:14px;color:var(--soft);letter-spacing:.01em}
+.foto{margin:16px auto 0;max-width:360px;background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 34px -18px rgba(0,0,0,.55);transform:rotate(-2deg);animation:mat var(--bounce-d,.6s) var(--bounce,cubic-bezier(.34,1.4,.64,1)) both}
+.foto.r{transform:rotate(2deg)}
+.foto img{display:block;width:100%;height:auto;max-height:62vh;object-fit:cover;border-radius:3px}
 /* anagrama */
 .ans,.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .ans{min-height:68px;padding:8px;border-radius:16px;border:2px dashed var(--jam);margin-bottom:18px;transition:border-color .2s,background-color .2s}
@@ -326,7 +329,7 @@ const CUP='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 8c-9 0-13 8-
 
 /* ---------- las cinco pruebas ---------- */
 const S=[
- {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra que sabes de Navidad.',game:'quiz',letter:'O',
+ {place:'En el árbol',story:'Buenos días, Cristina. Papá Noel ha pasado esta noche por casa: ha escondido tu regalo y lo ha encerrado en una caja fuerte de cinco letras. Cada prueba que superes te dará una letra y la pista para encontrar el siguiente código. Primera prueba: demuestra cuánto conoces a Rubén.',game:'quiz',letter:'O',
   riddle:'Tengo hojas y no soy planta,\ncuento historias y no tengo garganta.\nUnos somos gordos y otros delgados,\nde aventuras, de amor o de crímenes enredados.\nVivimos de pie, en fila, en un estante:\nbusca entre nosotros, que la misión sigue adelante.',hint:'En la librería, entre los libros.'},
  {place:'La librería',story:'Entre tantos libros, Papá Noel ha desordenado una palabra: la de por dónde entra en todas las casas. Toca las letras en orden para formarla.',game:'anagrama',letter:'S',
   riddle:'Tengo pantalla y me manejan con un mando,\npor las noches series y pelis voy echando.\nMe miráis desde el sofá con la manta puesta\ny a veces hablo sola mientras alguien duerme la siesta.\nSi ya sabes quién soy, no te quedes mirando:\nla tercera prueba te está esperando.',hint:'En la televisión: mira detrás o junto al mando.'},
@@ -342,15 +345,21 @@ const WORD='RENOS';
 /* ---------- juegos ---------- */
 const G={};
 G.quiz=(el,done)=>{
- const Q=[['¿Qué dulce navideño se hace con almendra y miel?',['El turrón','El roscón','El panettone'],0],
-  ['¿Desde qué plaza de Madrid se dan las campanadas de Nochevieja en televisión?',['Plaza Mayor','Puerta del Sol','Cibeles'],1],
-  ['¿Cómo se llaman los tres Reyes Magos?',['Melchor, Gaspar y Benito','Mateo, Gaspar y Baltasar','Melchor, Gaspar y Baltasar'],2]];
+ /* ¿cuánto conoces a Rubén? Al acertar sale una foto */
+ const Q=[['¿Qué es lo que más le gusta a Rubén?',['Comer','Dormir','Cagar'],1,'foto-dormir.jpg','Rubén durmiendo a pierna suelta'],
+  ['¿Cuál es la comida favorita de Rubén?',['Pizza de Stefanos','Vicio','Salmón al horno'],0,'foto-pizza.jpg','Rubén mirándose en el espejo del baño'],
+  ['¿Qué es lo que menos le gusta hacer a Rubén?',['Poner las basuras','Hacer la cama','Hacer los baños','Todas son correctas'],3,'foto-basuras.jpg','Rubén con las bolsas de basura y una esponja']];
+ Q.forEach(q=>{const im=new Image();im.src=q[3]});
  let i=0;
- const draw=()=>{const [q,o,ok]=Q[i];let busy=false;
-  el.innerHTML=`<div class="qz"><div class="count">Pregunta ${i+1} de 3</div><p class="q">${q}</p><div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${x}</button>`).join('')}</div><p class="msg" id="m"></p></div>`;
+ const draw=()=>{const [q,o,ok,img,alt]=Q[i];let busy=false;
+  el.innerHTML=`<div class="qz"><div class="count">Pregunta ${i+1} de 3</div><p class="q">${q}</p><div class="opts">${o.map((x,j)=>`<button type="button" data-j="${j}">${x}</button>`).join('')}</div><p class="msg" id="m"></p><div id="ph"></div></div>`;
   el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
    if(busy)return;
-   if(+b.dataset.j===ok){busy=true;b.classList.add('yes');buzz(10);setTimeout(()=>{i++;i<3?draw():done()},380)}
+   if(+b.dataset.j===ok){busy=true;b.classList.add('yes');buzz(10);$('m').textContent='¡Correcto!';
+    $('ph').innerHTML=`<figure class="foto${i%2?' r':''}"><img src="${img}" alt="${alt}"></figure><div class="row" style="justify-content:center;margin-top:18px"><button type="button" class="btn" id="nx">${i<2?'Siguiente pregunta':'Conseguir la letra'}</button></div>`;
+    const f=$('ph').querySelector('img');f.onerror=()=>{f.closest('figure').remove()};
+    setTimeout(()=>{$('ph').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})},120);
+    $('nx').onclick=()=>{i++;i<3?draw():done()}}
    else{b.classList.add('no');$('m').textContent='Casi. Prueba otra vez.';shake(b);buzz(ERR)}
   })};
  draw();
